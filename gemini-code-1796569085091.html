@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trendvault Mart — Minimalist Fashion & Lifestyle</title>
+  <meta name="description" content="Trendvault Mart: online shop in Bangladesh for minimalist fashion & lifestyle — menswear, womenswear, ethnic wear, jackets, watches, shoes and accessories. Free delivery in Dhaka, pay with bKash.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B3954">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Trendvault Mart">
+  <meta property="og:title" content="Trendvault Mart — Minimalist Fashion & Lifestyle">
+  <meta property="og:description" content="Menswear, womenswear, ethnic wear, jackets, watches, shoes and accessories. Free delivery in Dhaka, pay with bKash.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Store","name":"Trendvault Mart","description":"Minimalist fashion & lifestyle online shop in Bangladesh.","areaServed":"BD","currenciesAccepted":"BDT","paymentAccepted":"bKash"}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0B3954;
+      --teal: #1B998B;
+      --slate-bg: #F8FAFC;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--navy);
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .product-img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .product-img {
+      transform: scale(1.04);
+    }
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+    .fade-in {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white selection:bg-[#1B998B] selection:text-white">
+
+  <!-- ==================== TOP ANNOUNCEMENT STRIP ==================== -->
+  <div class="bg-[#0B3954] text-white text-[11px] tracking-[0.16em] uppercase py-2 px-4 text-center font-medium">
+    Trendvault Mart • Free Delivery in Only Dhaka • Outside Dhaka Only ৳50
+  </div>
+
+  <!-- ==================== STICKY MINIMALIST HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo -->
+      <button onclick="resetToHome()" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
+        <img src="https://i.ibb.co.com/84c3QWv/Trendvolt-Mart-Logo.png" alt="Trendvault Mart Logo" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-slate-200 shadow-xs transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://placehold.co/100x100/0B3954/FFFFFF?text=TVM'" />
+        <div>
+          <span class="block text-lg sm:text-xl font-bold tracking-tight text-[#0B3954] leading-none">Trendvault</span>
+          <span class="block text-[11px] font-semibold uppercase tracking-[0.26em] text-[#1B998B] mt-0.5">Mart</span>
+        </div>
+      </button>
+
+      <!-- Clean Inline Search Bar (Desktop) -->
+      <div class="hidden md:flex items-center flex-1 max-w-md mx-4 relative">
+        <input
+          type="text"
+          id="desktop-search"
+          oninput="handleLiveSearch(this.value)"
+          placeholder="Search Hoodie, Jacket, Sweatshirt, Panjabi, Watch..."
+          autocomplete="off"
+          class="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#1B998B] focus:bg-white rounded-full py-2.5 pl-4 pr-20 text-xs text-[#0B3954] placeholder:text-slate-400 focus:outline-none transition-all"
+        />
+        <button
+          id="desktop-clear-btn"
+          onclick="clearSearch()"
+          class="hidden absolute right-9 text-[11px] font-semibold text-slate-400 hover:text-[#0B3954] px-1.5"
+          title="Clear Search"
+        >
+          ✕
+        </button>
+        <svg class="w-4 h-4 text-[#0B3954]/50 absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Right Actions: Shopping Bag -->
+      <div class="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+        <button
+          onclick="toggleCartDrawer(true)"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold tracking-wider transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 01-8 0" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="hidden sm:inline uppercase text-[11px] tracking-[0.14em]">Bag</span>
+          <span id="cart-badge" class="bg-white text-[#0B3954] text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Input -->
+    <div class="md:hidden px-4 pb-2.5">
+      <div class="relative flex items-center">
+        <input
+          type="text"
+          id="mobile-search"
+          oninput="handleLiveSearch(this.value)"
+          placeholder="Search Hoodie, Jacket, Sweatshirt, Shoes..."
+          autocomplete="off"
+          class="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#1B998B] focus:bg-white rounded-full py-2 pl-4 pr-16 text-xs text-[#0B3954] placeholder:text-slate-400 focus:outline-none"
+        />
+        <button
+          id="mobile-clear-btn"
+          onclick="clearSearch()"
+          class="hidden absolute right-8 text-xs font-bold text-slate-400 hover:text-[#0B3954] px-1.5"
+        >
+          ✕
+        </button>
+        <svg class="w-3.5 h-3.5 text-[#0B3954]/50 absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Clean Horizontal Category Navigation Bar -->
+    <nav class="border-t border-slate-100 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar py-3 text-[11px] font-semibold uppercase tracking-[0.15em]">
+        <button onclick="selectCategory('All')" data-cat="All" class="cat-tab shrink-0 text-[#0B3954] border-b-2 border-[#0B3954] pb-1 transition-colors">All</button>
+        <button onclick="selectCategory('Men')" data-cat="Men" class="cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors">Men</button>
+        <button onclick="selectCategory('Women')" data-cat="Women" class="cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors">Women</button>
+        <button onclick="selectCategory('Winter & Jackets')" data-cat="Winter & Jackets" class="cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors">Winter & Jackets</button>
+        <button onclick="selectCategory('Ethnic Wear')" data-cat="Ethnic Wear" class="cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors">Ethnic Wear</button>
+        <button onclick="selectCategory('Accessories & Footwear')" data-cat="Accessories & Footwear" class="cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors">Accessories & Footwear</button>
+        <button onclick="selectCategory('Modern Collection')" data-cat="Modern Collection" class="cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors">Modern Collection</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== STOREFRONT & CATEGORY VIEW ==================== -->
+  <main id="storefront-view" class="flex-1 fade-in">
+    <noscript><p style="padding:24px;text-align:center">Please enable JavaScript to browse Trendvault Mart products.</p></noscript>
+    
+    <!-- Hero Carousel -->
+    <section id="home-hero" class="bg-[#F8FAFC] border-b border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+        <div class="relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+          <div id="hero-slider-track" class="flex transition-transform duration-700 ease-out">
+            <div class="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">
+                  New Company Launch • 2026
+                </span>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">
+                  Welcome to Trendvault Mart.
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
+                  A fresh destination for refined silhouettes, contemporary streetwear, and timeless everyday essentials.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <a href="#catalog-grid-section" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">
+                    Shop Now
+                  </a>
+                  <button onclick="selectCategory('Modern Collection')" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">
+                    Modern Collection
+                  </button>
+                </div>
+              </div>
+              <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[400px] bg-slate-100">
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80" alt="Launch" class="w-full h-full object-cover" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog-grid-section" class="max-w-7xl mx-auto px-4 sm:px-8 py-10 sm:py-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 mb-6 border-b border-slate-200/80">
+        <div>
+          <p id="section-eyebrow" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1B998B] mb-1">Complete Archive</p>
+          <h2 id="section-title" class="font-editorial text-3xl sm:text-4xl font-semibold text-[#0B3954]">All Collections</h2>
+          <p id="section-subtitle" class="text-xs text-slate-500 mt-1">Click any item to view size availability, posting date, and fabric details.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button id="inline-clear-search" onclick="clearSearch()" class="hidden px-4 py-2 rounded-full bg-slate-100 hover:bg-[#0B3954] text-[#0B3954] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">✕ Clear Search</button>
+          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">39 Items</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-6">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 shrink-0 mr-1">Quick Filter:</span>
+        <div id="quick-filter-pills" class="flex items-center gap-2"></div>
+      </div>
+
+      <div id="products-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-8 sm:gap-y-10"></div>
+
+      <div id="empty-search-box" class="hidden py-16 text-center space-y-3 bg-[#F8FAFC] rounded-xl border border-slate-200/70">
+        <p class="font-editorial text-2xl font-semibold text-[#0B3954]">No matching items found</p>
+        <p class="text-xs text-slate-500">Try searching for Hoodie, Jacket, Sweatshirt, Panjabi, Shoes, Watch, or T-shirt.</p>
+        <div class="pt-2">
+          <button onclick="clearSearch()" class="px-5 py-2.5 bg-[#0B3954] text-white text-xs font-semibold uppercase tracking-widest rounded hover:bg-[#1B998B] transition-colors">Show All Products</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRODUCT DETAIL VIEW ==================== -->
+  <section id="product-detail-view" class="hidden flex-1 bg-white fade-in">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
+      <div class="flex items-center justify-between pb-5 mb-8 border-b border-slate-200/80">
+        <button onclick="closeProductDetail()" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B3954] hover:text-[#1B998B] transition-colors"><span>← Back to Shop</span></button>
+        <span id="detail-breadcrumb" class="text-[11px] uppercase tracking-widest text-slate-400">Store / Item</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div class="md:col-span-6">
+          <div class="relative aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#F8FAFC] border border-slate-200/80">
+            <img id="detail-img" src="" alt="Product Preview" class="w-full h-full object-cover object-center" />
+            <span id="detail-discount-badge" class="absolute top-4 left-4 px-3 py-1 rounded bg-[#1B998B] text-white text-xs font-bold uppercase tracking-wider">30% OFF</span>
+          </div>
+        </div>
+        <div class="md:col-span-6 space-y-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="detail-category" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#1B998B]">Category</span>
+              <span class="text-slate-300">•</span>
+              <span id="detail-posted" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F8FAFC] border border-slate-200 text-[11px] font-medium text-slate-600">Posted</span>
+            </div>
+            <h1 id="detail-title" class="font-editorial text-3xl sm:text-4xl font-semibold text-[#0B3954] leading-tight">Product Title</h1>
+          </div>
+          <div class="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200/80 flex items-baseline gap-3.5">
+            <span id="detail-price" class="text-2xl sm:text-3xl font-bold text-[#0B3954]">৳ 1,250</span>
+            <span id="detail-old-price" class="text-base text-slate-400 line-through">৳ 1,850</span>
+            <span id="detail-savings" class="ml-auto text-xs font-bold text-[#1B998B] uppercase tracking-wider">Save ৳ 600</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0B3954]">Select Size</span>
+              <span id="selected-size-label" class="text-xs font-semibold text-[#1B998B]">Size: M</span>
+            </div>
+            <div id="detail-sizes" class="flex flex-wrap gap-2.5"></div>
+          </div>
+          <div class="space-y-3 pt-2 border-t border-slate-200/80">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0B3954]">Product Description</h3>
+            <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed">Description goes here.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+              <div class="p-3 rounded bg-[#F8FAFC] border border-slate-200/60">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Material &amp; Fabric</span>
+                <span id="detail-fabric" class="font-medium text-[#0B3954] mt-0.5 block">100% Cotton</span>
+              </div>
+              <div class="p-3 rounded bg-[#F8FAFC] border border-slate-200/60">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Availability</span>
+                <span class="font-medium text-[#1B998B] mt-0.5 block">In Stock • Ready to Ship</span>
+              </div>
+            </div>
+          </div>
+          <div class="pt-3 flex flex-col sm:flex-row gap-3">
+            <button onclick="addSelectedToCart()" class="flex-1 py-4 px-6 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-bold uppercase tracking-[0.18em] rounded-lg transition-colors shadow-sm">Add to Bag</button>
+            <button onclick="closeProductDetail()" class="py-4 px-6 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.15em] rounded-lg transition-colors">Continue Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SHOPPING BAG DRAWER ==================== -->
+  <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="hidden fixed inset-0 bg-[#0B3954]/40 backdrop-blur-xs z-50 transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h2 class="font-editorial text-2xl font-semibold text-[#0B3954]">Shopping Bag</h2>
+        <p id="cart-drawer-count" class="text-xs text-slate-500">0 items selected</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-[#0B3954] text-lg font-bold">✕</button>
+    </div>
+
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <form onsubmit="submitCustomerOrder(event)" class="p-5 border-t border-slate-200 bg-[#F8FAFC] space-y-3 overflow-y-auto max-h-[62vh]">
+      <div class="space-y-1.5">
+        <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Select Delivery Area</label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-white cursor-pointer has-[:checked]:border-[#1B998B] has-[:checked]:bg-[#1B998B]/5">
+            <input type="radio" name="deliveryZone" value="dhaka" checked onchange="renderCart()" class="accent-[#1B998B]" />
+            <div>
+              <span class="block text-[11px] font-bold text-[#0B3954]">Only Dhaka</span>
+              <span class="block text-[10px] font-semibold text-[#1B998B]">Free Delivery (৳0)</span>
+            </div>
+          </label>
+          <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-white cursor-pointer has-[:checked]:border-[#1B998B] has-[:checked]:bg-[#1B998B]/5">
+            <input type="radio" name="deliveryZone" value="outside" onchange="renderCart()" class="accent-[#1B998B]" />
+            <div>
+              <span class="block text-[11px] font-bold text-[#0B3954]">Outside Dhaka</span>
+              <span class="block text-[10px] font-semibold text-slate-600">Only ৳50</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-1 text-xs border-b border-slate-200/80 pb-2.5">
+        <div class="flex items-center justify-between text-slate-500">
+          <span>Products Subtotal</span>
+          <span id="cart-items-subtotal" class="font-semibold text-[#0B3954]">৳ 0</span>
+        </div>
+        <div class="flex items-center justify-between text-slate-500">
+          <span id="cart-delivery-label">Delivery Charge (Free in Only Dhaka)</span>
+          <span id="cart-delivery-fee" class="font-semibold text-[#1B998B]">FREE (৳ 0)</span>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#0B3954]">Total Payable Amount</span>
+          <span id="cart-subtotal" class="text-lg font-bold text-[#0B3954]">৳ 0</span>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-pink-50/90 border border-pink-200 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-700 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-pink-600 animate-pulse"></span>
+            bKash Payment (<span id="bkash-account-type-display">Personal</span>)
+          </span>
+          <button type="button" onclick="copyBkashNumber()" class="px-2.5 py-1 rounded bg-pink-600 hover:bg-pink-700 text-white text-[10px] font-bold uppercase tracking-wider transition-colors">Copy Number</button>
+        </div>
+        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-pink-200/80">
+          <span class="text-[11px] text-slate-500 font-medium">bKash Number:</span>
+          <span id="checkout-bkash-number" class="text-sm font-extrabold tracking-wider text-pink-700 select-all">01700-000000</span>
+        </div>
+        <p class="text-[11px] text-pink-900 leading-relaxed">
+          অনুগ্রহ করে উপরের <strong>bKash</strong> নাম্বারে মোট <strong id="bkash-payable-amount" class="underline">৳ 0</strong> টাকা Send Money / Payment করে নিচে আপনার বিকাশ নাম্বার ও Transaction ID (TrxID) দিন।
+        </p>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <input type="text" id="cust-name" required placeholder="Your Full Name" class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B998B]" />
+        <input type="tel" id="cust-phone" required placeholder="Your Mobile Number (01XXX-XXXXXX)" class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B998B]" />
+        <div class="grid grid-cols-2 gap-2">
+          <input type="tel" id="cust-bkash-sender" required placeholder="Sender bKash Number" class="w-full px-3 py-2 text-xs bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+          <input type="text" id="cust-bkash-trx" required placeholder="bKash TrxID (e.g. 9G7H2K)" class="w-full px-3 py-2 text-xs bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500 uppercase" />
+        </div>
+        <input type="text" id="cust-address" required placeholder="Full Delivery Address (Dhaka / Outside Dhaka)" class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B998B]" />
+      </div>
+
+      <button type="submit" class="w-full py-3.5 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-bold uppercase tracking-[0.18em] rounded-lg transition-colors">
+        Confirm Order &amp; Send on WhatsApp
+      </button>
+      <p class="text-[11px] text-slate-500 leading-relaxed text-center">
+        অর্ডার কনফার্ম করার পর WhatsApp খুলবে — মেসেজটি <strong>Send</strong> করলেই আপনার অর্ডার আমাদের কাছে পৌঁছাবে।
+      </p>
+    </form>
+  </aside>
+
+  <!-- ==================== ORDER SUCCESS MODAL ==================== -->
+  <div id="order-success-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#0B3954]/60">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-4 fade-in text-center">
+      <h3 class="font-editorial text-2xl font-semibold text-[#0B3954]">অর্ডার তৈরি হয়েছে</h3>
+      <p class="text-xs text-slate-500">Order ID: <strong id="success-order-id" class="text-[#0B3954]"></strong></p>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        অর্ডার কনফার্ম করতে <strong>WhatsApp</strong>-এ আসা মেসেজটি <strong>Send</strong> করুন। Send না করলে আমরা আপনার অর্ডার পাব না।
+      </p>
+      <a id="success-wa-link" href="#" target="_blank" rel="noopener" class="block w-full py-3 bg-[#1B998B] hover:bg-[#0B3954] text-white text-xs font-bold uppercase tracking-[0.16em] rounded-lg transition-colors">Open WhatsApp</a>
+      <button type="button" onclick="copyOrderMessage()" class="w-full py-2.5 border border-slate-200 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold rounded-lg transition-colors">Copy order message</button>
+      <button type="button" onclick="closeOrderSuccess()" class="text-[11px] text-slate-400 underline">Close</button>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-[#0B3954] text-white mt-16 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <img src="https://i.ibb.co.com/84c3QWv/Trendvolt-Mart-Logo.png" alt="Trendvault Mart Logo" class="w-8 h-8 rounded-full object-cover border border-white/20" />
+          <span class="text-lg font-bold tracking-tight text-white">Trendvault</span>
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-[#1B998B]">Mart</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed max-w-xs">
+          Modern apparel, seasonal outerwear, heritage ethnic wear, and contemporary accessories curated for effortless everyday elegance.
+        </p>
+      </div>
+      <div class="space-y-2.5">
+        <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">Collections</h4>
+        <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-300">
+          <button onclick="selectCategory('Men')" class="hover:text-white">Men</button>
+          <button onclick="selectCategory('Women')" class="hover:text-white">Women</button>
+          <button onclick="selectCategory('Winter & Jackets')" class="hover:text-white">Winter & Jackets</button>
+          <button onclick="selectCategory('Ethnic Wear')" class="hover:text-white">Ethnic Wear</button>
+          <button onclick="selectCategory('Accessories & Footwear')" class="hover:text-white">Accessories & Footwear</button>
+          <button onclick="selectCategory('Modern Collection')" class="hover:text-white">Modern Collection</button>
+        </div>
+      </div>
+      <div class="space-y-2.5">
+        <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">Delivery & Support</h4>
+        <p class="text-xs text-slate-300">Free Delivery in Only Dhaka • Outside Dhaka Only ৳50</p>
+        <p class="text-xs text-slate-400">© 2026 Trendvault Mart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-[#0B3954] text-white px-5 py-3 rounded-lg shadow-xl border border-white/10 flex items-center gap-3 text-xs font-semibold">
+      <span class="w-2 h-2 rounded-full bg-[#1B998B]"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    const SHOP_CONFIG = {
+      whatsappNumber: '8801XXXXXXXXX', // আপনার হোয়াটসঅ্যাপ নাম্বার দিন
+      bkashNumber: '01700-000000',      // আপনার বিকাশ নাম্বার
+      bkashType: 'Personal',
+      outsideDeliveryFee: 50
+    };
+
+    const products = [
+      {
+        id: 39,
+        title: "Jeep Spirit Graphic Winter Hoodie",
+        category: "Winter & Jackets",
+        type: "Hoodie",
+        price: 749,
+        oldPrice: 1250,
+        posted: "Just now",
+        sizes: ["M", "L", "XL", "XXL"],
+        fabric: "Premium Fleece Cotton (300 GSM Heavyweight)",
+        img: "https://shopbasebd.com/public/uploads/shop/products/1794942066_L_5.jpeg",
+        desc: "300 GSM heavyweight premium fleece cotton winter hoodie with Jeep Spirit DTF graphic print. Regular fit, hooded neck, full sleeve, soft, warm & breathable. Sizes: M (Chest 39\", Length 27\"), L (Chest 41\", Length 28\"), XL (Chest 43\", Length 29\"), XXL (Chest 45\", Length 30\")."
+      },
+      {
+        id: 38,
+        title: "Stylish Ladies Sweatshirt",
+        category: "Women",
+        type: "Sweatshirt",
+        price: 650,
+        oldPrice: 1050,
+        posted: "Just now",
+        sizes: ["M", "L", "XL", "XXL"],
+        fabric: "Phillies Cotton (290+ GSM)",
+        img: "https://shopbasebd.com/public/uploads/shop/products/1794940921_L_2.jpeg",
+        desc: "Premium Cotton fabric stylish graphic printed Ladies Sweatshirt for casual trendy look. M (Length 27\", Chest 38\"), L (Length 28\", Chest 40\"), XL (Length 29\", Chest 42\"), XXL (Length 30\", Chest 44\")."
+      },
+      {
+        id: 37,
+        title: "Exclusive Padding Jacket for Men",
+        category: "Winter & Jackets",
+        type: "Jacket",
+        price: 1250,
+        oldPrice: 1850,
+        posted: "Just now",
+        sizes: ["M", "L", "XL"],
+        fabric: "6 Ounce Padding, Micro fabrics & Inside Taffeta",
+        img: "https://shopbasebd.com/public/uploads/shop/products/1763020609_L_1.jpeg",
+        desc: "Exclusive European style Padding Jacket for Winter. M (Length 27\", chest 40\"), L (Length 28\", chest 42\"), XL (Length 29\", chest 44\")."
+      },
+      { id: 1, title: "Oversized Heavyweight Hoodie", category: "Winter & Jackets", type: "Hoodie", price: 1150, oldPrice: 1850, posted: "Posted 2 hours ago", sizes: ["S", "M", "L", "XL"], fabric: "420 GSM Organic Cotton Fleece", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", desc: "Structured drop-shoulder pullover hoodie crafted from brushed heavyweight fleece for clean winter layering." },
+      { id: 2, title: "Pro Breathable Athletic Jersey", category: "Men", type: "Jersey", price: 690, oldPrice: 1100, posted: "Posted 5 hours ago", sizes: ["S", "M", "L", "XL"], fabric: "Micro-Mesh Dry-Fit Polyester", img: "https://images.unsplash.com/photo-1580087256394-dc596e1c8f4f?auto=format&fit=crop&w=800&q=80", desc: "Lightweight moisture-wicking sports jersey featuring contrast ribbed collar and ergonomic athletic fit." },
+      { id: 3, title: "Ribbed Merino Crewneck Sweater", category: "Winter & Jackets", type: "Sweater", price: 1290, oldPrice: 2100, posted: "Posted 1 day ago", sizes: ["S", "M", "L", "XL"], fabric: "Fine-Gauge Merino Cotton Blend", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80", desc: "Soft fine-knit sweater tailored with clean ribbed cuffs and hem for smart-casual winter dressing." },
+      { id: 4, title: "Royal Silk Embroidered Panjabi", category: "Ethnic Wear", type: "Panjabi", price: 1650, oldPrice: 2600, posted: "Posted 1 day ago", sizes: ["38", "40", "42", "44"], fabric: "Premium Jacquard Cotton Silk", img: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80", desc: "Intricate tonal placket embroidery on lustrous breathable silk-cotton fabric designed for festive occasions." },
+      { id: 5, title: "Luxury Lawn Embroidered Three Piece", category: "Ethnic Wear", type: "Three Piece", price: 1890, oldPrice: 2950, posted: "Posted 2 days ago", sizes: ["S", "M", "L", "XL"], fabric: "Swiss Cotton Lawn & Chiffon Dupatta", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80", desc: "Three-piece ensemble featuring an embroidered kameez, tailored straight trousers, and printed chiffon dupatta." },
+      { id: 6, title: "Minimalist Linen Co-ord Two Piece", category: "Women", type: "Two Piece", price: 1450, oldPrice: 2250, posted: "Posted 2 days ago", sizes: ["S", "M", "L"], fabric: "100% Breathable European Linen", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80", desc: "Relaxed-fit button shirt paired with high-waisted wide-leg trousers in pure washed linen." },
+      { id: 7, title: "Matte Faux-Leather Biker Jacket", category: "Winter & Jackets", type: "Jacket", price: 2450, oldPrice: 3900, posted: "Posted 3 days ago", sizes: ["M", "L", "XL"], fabric: "Supple Matte Vegan Leather", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80", desc: "Asymmetric zip biker jacket with brushed gunmetal hardware and quilted satin interior lining." },
+      { id: 8, title: "Quilted Down Puffer Jacket", category: "Winter & Jackets", type: "Jacket", price: 2190, oldPrice: 3400, posted: "Posted 3 days ago", sizes: ["S", "M", "L", "XL"], fabric: "Water-Resistant Nylon Shell", img: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80", desc: "Insulated high-collar puffer jacket engineered for wind protection without heavy bulk." },
+      { id: 9, title: "Vintage Washed Denim Trucker Jacket", category: "Winter & Jackets", type: "Jacket", price: 1690, oldPrice: 2500, posted: "Posted 4 days ago", sizes: ["S", "M", "L", "XL"], fabric: "13oz Rigid Selvedge Denim", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80", desc: "Classic stone-washed denim jacket with shank buttons and reinforced double-needle stitching." },
+      { id: 10, title: "Checked Wool-Blend Overshirt Shacket", category: "Winter & Jackets", type: "Shacket", price: 1390, oldPrice: 2150, posted: "Posted 4 days ago", sizes: ["S", "M", "L", "XL"], fabric: "Brushed Wool-Flannel Weave", img: "https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=800&q=80", desc: "Versatile shirt-jacket hybrid with dual flap chest pockets and horn-effect buttons." },
+      { id: 11, title: "Architectural Drape Trench Coat", category: "Modern Collection", type: "Modern Collection", price: 2790, oldPrice: 4300, posted: "Posted 5 days ago", sizes: ["S", "M", "L"], fabric: "Water-Repellent Cotton Gabardine", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80", desc: "Runway-inspired minimalist double-breasted trench with clean storm flaps and belted waist." },
+      { id: 12, title: "Structured Double-Breasted Blazer", category: "Modern Collection", type: "Modern Collection", price: 2290, oldPrice: 3500, posted: "Posted 5 days ago", sizes: ["S", "M", "L"], fabric: "Tailored Viscose Twill", img: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&q=80", desc: "Sharp peak-lapel blazer cut in a modern relaxed silhouette for day-to-evening versatility." },
+      { id: 13, title: "Monochrome Minimalist Leather Sneakers", category: "Accessories & Footwear", type: "Shoes", price: 1850, oldPrice: 2800, posted: "Posted 6 days ago", sizes: ["40", "41", "42", "43", "44"], fabric: "Full-Grain Calfskin & Rubber Cup Sole", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", desc: "Low-top court sneakers with cushioned memory-foam footbed and tonal waxed laces." },
+      { id: 14, title: "Suede Chelsea Ankle Boots", category: "Accessories & Footwear", type: "Shoes", price: 2350, oldPrice: 3600, posted: "Posted 6 days ago", sizes: ["40", "41", "42", "43"], fabric: "Italian Split Suede & Crepe Sole", img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80", desc: "Sleek pull-on Chelsea boots with elasticated side gussets and durable welt construction." },
+      { id: 15, title: "Minimalist Steel Chronograph Watch", category: "Accessories & Footwear", type: "Watch", price: 2150, oldPrice: 3450, posted: "Posted 1 week ago", sizes: ["One Size"], fabric: "316L Brushed Stainless Steel", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80", desc: "Sapphire-coated mineral crystal timepiece with Japanese quartz movement and 5ATM water resistance." },
+      { id: 16, title: "Matte Onyx & Steel Link Bracelet", category: "Accessories & Footwear", type: "Bracelet", price: 490, oldPrice: 850, posted: "Posted 1 week ago", sizes: ["Standard (19cm)"], fabric: "Natural Onyx & 316L Steel", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80", desc: "Hand-strung matte black onyx beads accented with a brushed stainless steel clasp." },
+      { id: 17, title: "Relaxed Tapered Chino Pants", category: "Men", type: "Pants", price: 1090, oldPrice: 1650, posted: "Posted 1 week ago", sizes: ["30", "32", "34", "36"], fabric: "Stretch Cotton Twill", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80", desc: "Everyday tailored chinos with clean front pleats and comfortable 2% elastane stretch." },
+      { id: 18, title: "High-Waist Pleated Wide-Leg Pants", category: "Women", type: "Pants", price: 1190, oldPrice: 1850, posted: "Posted 1 week ago", sizes: ["28", "30", "32", "34"], fabric: "Fluid Crepe Suiting", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80", desc: "Elongating full-length tailored trousers with crisp front pressed creases." },
+      { id: 19, title: "Slim-Fit Executive Two-Piece Suit", category: "Men", type: "Suits", price: 4250, oldPrice: 6500, posted: "Posted 1 week ago", sizes: ["38", "40", "42", "44"], fabric: "Super 120s Wool-Blend Worsted", img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80", desc: "Half-canvassed notch-lapel blazer and matching flat-front trousers tailored for sharp formal presence." },
+      { id: 20, title: "Structured Minimalist Crossbody Tote Bag", category: "Accessories & Footwear", type: "Bags", price: 1490, oldPrice: 2300, posted: "Posted 2 weeks ago", sizes: ["One Size"], fabric: "Pebbled Microfiber Leather", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "Architectural everyday tote with detachable crossbody strap and magnetic top closure." },
+      { id: 21, title: "Heavy Cotton Boxy T-Shirt", category: "Men", type: "T-shirt", price: 490, oldPrice: 800, posted: "Posted 2 weeks ago", sizes: ["S", "M", "L", "XL"], fabric: "240 GSM Combed Jersey Cotton", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", desc: "Dense, opaque crew-neck t-shirt with high-ribbed collar that retains its shape wash after wash." },
+      { id: 22, title: "Crisp Oxford Button-Down Shirt", category: "Men", type: "Shirt", price: 950, oldPrice: 1450, posted: "Posted 2 weeks ago", sizes: ["S", "M", "L", "XL"], fabric: "100% Yarn-Dyed Oxford Cotton", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", desc: "Tailored casual-to-formal Oxford shirt with mother-of-pearl buttons and locker loop." },
+      { id: 23, title: "Structured Twill Baseball Cap", category: "Accessories & Footwear", type: "Caps", price: 450, oldPrice: 750, posted: "Posted 2 weeks ago", sizes: ["Adjustable"], fabric: "Brushed Heavy Cotton Twill", img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80", desc: "Six-panel curved-brim cap with antique brass strap adjuster and tonal stitching." },
+      { id: 24, title: "Pointed-Toe Block Heel Pumps", category: "Women", type: "Ladies Shoes", price: 1590, oldPrice: 2450, posted: "Posted 2 weeks ago", sizes: ["36", "37", "38", "39", "40"], fabric: "Soft Nappa Finish & Padded Insole", img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80", desc: "Elegant 2.5-inch architectural block heels engineered for all-day comfort and poise." },
+      { id: 25, title: "Minimalist Slingback Flat Sandals", category: "Women", type: "Ladies Shoes", price: 1190, oldPrice: 1800, posted: "Posted 3 weeks ago", sizes: ["36", "37", "38", "39", "40"], fabric: "Smooth Vegan Leather", img: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=800&q=80", desc: "Refined square-toe slingback flats with delicate gold buckle fastening." },
+      { id: 26, title: "Cargo Utility Parachute Pants", category: "Modern Collection", type: "Modern Collection", price: 1350, oldPrice: 2100, posted: "Posted 3 weeks ago", sizes: ["28", "30", "32", "34"], fabric: "Crisp Cotton-Nylon Ripstop", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80", desc: "Contemporary wide-leg utility trousers with adjustable toggle cuffs and bellows pockets." },
+      { id: 27, title: "Trendvault Pro AMOLED Smartwatch", category: "Modern Collection", type: "Smartwatch", price: 2490, oldPrice: 3800, posted: "Posted 1 hour ago", sizes: ["One Size"], fabric: "Aerospace Aluminum & Silicone Strap", img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80", desc: "Always-on curved AMOLED display with Bluetooth calling, heart-rate monitor, and 10-day battery life." },
+      { id: 28, title: "Studio ANC Wireless Earbuds", category: "Accessories & Footwear", type: "Earbuds", price: 1690, oldPrice: 2650, posted: "Posted 3 hours ago", sizes: ["One Size"], fabric: "Matte Polycarbonate & Acoustic Mesh", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80", desc: "Active noise-cancelling wireless earbuds delivering deep studio bass and 32-hour charging case playback." },
+      { id: 29, title: "Polarized Titanium Aviator Sunglasses", category: "Accessories & Footwear", type: "Sunglasses", price: 890, oldPrice: 1450, posted: "Posted 4 hours ago", sizes: ["One Size"], fabric: "Ultralight Titanium & UV400 Polarized Lens", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "Glare-blocking polarized lenses framed in featherweight brushed titanium for crisp outdoor vision." },
+      { id: 30, title: "RFID-Blocking Full-Grain Leather Wallet", category: "Accessories & Footwear", type: "Wallet", price: 790, oldPrice: 1250, posted: "Posted 6 hours ago", sizes: ["One Size"], fabric: "100% Vegetable-Tanned Cowhide", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80", desc: "Slim bifold leather wallet with built-in RFID card shield, 8 card slots, and dual currency compartments." },
+      { id: 31, title: "Tailored Mandarin Nehru Waistcoat", category: "Ethnic Wear", type: "Waistcoat", price: 1390, oldPrice: 2150, posted: "Posted 1 day ago", sizes: ["38", "40", "42", "44"], fabric: "Textured Raw Silk & Satin Lining", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", desc: "Sleek banded-collar waistcoat crafted to layer effortlessly over solid silk or cotton Panjabis." },
+      { id: 32, title: "Knit Johnny-Collar Resort Polo", category: "Men", type: "Polo", price: 990, oldPrice: 1550, posted: "Posted 1 day ago", sizes: ["S", "M", "L", "XL"], fabric: "Breathable Open-Weave Cotton Knit", img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=800&q=80", desc: "Buttonless open-collar textured knit polo offering refined European summer tailoring." },
+      { id: 33, title: "Bias-Cut Satin Slip Midi Dress", category: "Women", type: "Dress", price: 1750, oldPrice: 2700, posted: "Posted 2 days ago", sizes: ["S", "M", "L"], fabric: "Heavyweight Matte Silk-Touch Satin", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Fluid bias-cut silhouette with cowl neckline and adjustable spaghetti straps for evening elegance." },
+      { id: 34, title: "Waterproof Urban Tech Sling Bag", category: "Modern Collection", type: "Bags", price: 1190, oldPrice: 1850, posted: "Posted 2 days ago", sizes: ["One Size"], fabric: "Ballistic Cordura Nylon & YKK Zippers", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80", desc: "Compact anti-theft chest and crossbody sling with quick-release magnetic buckle and padded tablet sleeve." },
+      { id: 35, title: "Handcrafted Penny Leather Loafers", category: "Accessories & Footwear", type: "Shoes", price: 2250, oldPrice: 3400, posted: "Posted 3 days ago", sizes: ["40", "41", "42", "43", "44"], fabric: "Burnished Calfskin & Leather Outsole", img: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80", desc: "Timeless hand-stitched moccasin-toe penny loafers designed for effortless smart-casual sophistication." },
+      { id: 36, title: "Acid-Wash Graphic Street Hoodie", category: "Modern Collection", type: "Hoodie", price: 1350, oldPrice: 2100, posted: "Posted 3 days ago", sizes: ["S", "M", "L", "XL"], fabric: "450 GSM Vintage-Washed Terry", img: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80", desc: "Limited-edition enzyme-washed boxy hoodie with puff-print back typography and kangaroo pocket." }
+    ];
+
+    let cart = [];
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let activeDetailProduct = null;
+    let selectedDetailSize = 'M';
+    let lastOrderMessage = '';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncBkashDisplay();
+      renderQuickFilterPills();
+      renderProducts();
+      updateCartUI();
+    });
+
+    function syncBkashDisplay() {
+      const numEl = document.getElementById('checkout-bkash-number');
+      const typeEl = document.getElementById('bkash-account-type-display');
+      if (numEl) numEl.textContent = SHOP_CONFIG.bkashNumber;
+      if (typeEl) typeEl.textContent = SHOP_CONFIG.bkashType;
+    }
+
+    function copyText(text, okMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => {});
+      } else {
+        const t = document.createElement('textarea');
+        t.value = text;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(t);
+        showToast(okMsg);
+      }
+    }
+
+    function copyBkashNumber() {
+      copyText(SHOP_CONFIG.bkashNumber, `bKash Number (${SHOP_CONFIG.bkashNumber}) copied!`);
+    }
+
+    function renderQuickFilterPills() {
+      const quickTypes = ["Hoodie", "Jacket", "Sweatshirt", "Jersey", "Sweater", "Panjabi", "Three Piece", "Shoes", "Watch", "T-shirt"];
+      const container = document.getElementById('quick-filter-pills');
+      if(!container) return;
+      container.innerHTML = quickTypes.map(item => `
+        <button
+          onclick="applyQuickSearch('${item}')"
+          class="shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium border transition-colors ${
+            searchQuery.toLowerCase() === item.toLowerCase()
+              ? 'bg-[#0B3954] text-white border-[#0B3954]'
+              : 'bg-[#F8FAFC] text-slate-600 border-slate-200 hover:border-[#1B998B] hover:text-[#0B3954]'
+          }"
+        >
+          ${item}
+        </button>
+      `).join('');
+    }
+
+    function handleLiveSearch(val) {
+      searchQuery = val;
+      const dInput = document.getElementById('desktop-search');
+      const mInput = document.getElementById('mobile-search');
+      if (dInput && dInput.value !== val) dInput.value = val;
+      if (mInput && mInput.value !== val) mInput.value = val;
+
+      const hasText = val.trim().length > 0;
+      document.getElementById('desktop-clear-btn').classList.toggle('hidden', !hasText);
+      document.getElementById('mobile-clear-btn').classList.toggle('hidden', !hasText);
+      document.getElementById('inline-clear-search').classList.toggle('hidden', !hasText);
+
+      if (!document.getElementById('product-detail-view').classList.contains('hidden')) {
+        closeProductDetail();
+      }
+      renderQuickFilterPills();
+      renderProducts();
+    }
+
+    function applyQuickSearch(term) {
+      if (searchQuery.toLowerCase() === term.toLowerCase()) {
+        clearSearch();
+      } else {
+        activeCategory = 'All';
+        updateCategoryTabUI();
+        handleLiveSearch(term);
+        document.getElementById('catalog-grid-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('desktop-search').value = '';
+      document.getElementById('mobile-search').value = '';
+      document.getElementById('desktop-clear-btn').classList.add('hidden');
+      document.getElementById('mobile-clear-btn').classList.add('hidden');
+      document.getElementById('inline-clear-search').classList.add('hidden');
+      renderQuickFilterPills();
+      renderProducts();
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      searchQuery = '';
+      document.getElementById('desktop-search').value = '';
+      document.getElementById('mobile-search').value = '';
+      document.getElementById('desktop-clear-btn').classList.add('hidden');
+      document.getElementById('mobile-clear-btn').classList.add('hidden');
+      document.getElementById('inline-clear-search').classList.add('hidden');
+
+      closeProductDetail();
+      updateCategoryTabUI();
+      renderQuickFilterPills();
+      renderProducts();
+
+      if (cat !== 'All') {
+        document.getElementById('catalog-grid-section').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function resetToHome() {
+      activeCategory = 'All';
+      clearSearch();
+      closeProductDetail();
+      updateCategoryTabUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCategoryTabUI() {
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === activeCategory;
+        if (isSelected) {
+          btn.className = "cat-tab shrink-0 text-[#0B3954] border-b-2 border-[#0B3954] pb-1 transition-colors";
+        } else {
+          btn.className = "cat-tab shrink-0 text-slate-500 hover:text-[#0B3954] border-b-2 border-transparent pb-1 transition-colors";
+        }
+      });
+    }
+
+    function normalizeSearchTerm(raw) {
+      let q = raw.trim().toLowerCase();
+      const aliases = {
+        'houdie': 'hoodie', 'houdies': 'hoodie', 'seawter': 'sweater', 'sweter': 'sweater',
+        'shaket': 'shacket', 'braclet': 'bracelet', 'cats': 'caps', 'cat': 'caps', 'cap': 'caps',
+        'tshirt': 't-shirt', 't shirt': 't-shirt', '3 piece': 'three piece', '2 piece': 'two piece',
+        'panjabi': 'panjabi', 'punjabi': 'panjabi', 'watch': 'watch', 'smart watch': 'smartwatch',
+        'earbud': 'earbuds', 'sunglass': 'sunglasses', 'loafer': 'shoes', 'sweatshirt': 'sweatshirt'
+      };
+      return aliases[q] || q;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyBox = document.getElementById('empty-search-box');
+      const hero = document.getElementById('home-hero');
+      const normalizedQ = normalizeSearchTerm(searchQuery);
+
+      const isHomeView = activeCategory === 'All' && !normalizedQ;
+      hero.classList.toggle('hidden', !isHomeView);
+
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        if (!normalizedQ) return matchesCat;
+        const haystack = `${p.title} ${p.type} ${p.category} ${p.desc} ${p.fabric}`.toLowerCase();
+        return matchesCat && haystack.includes(normalizedQ);
+      });
+
+      const eyebrow = document.getElementById('section-eyebrow');
+      const title = document.getElementById('section-title');
+      const subtitle = document.getElementById('section-subtitle');
+
+      if (normalizedQ) {
+        eyebrow.textContent = 'Live Search Results';
+        title.textContent = `Showing results for "${searchQuery}"`;
+        subtitle.textContent = `Found ${filtered.length} matching item(s) across Trendvault Mart.`;
+      } else if (activeCategory !== 'All') {
+        eyebrow.textContent = 'Curated Department';
+        title.textContent = activeCategory;
+        subtitle.textContent = `Explore our ${activeCategory} pieces with exclusive discount pricing.`;
+      } else {
+        eyebrow.textContent = 'Complete Archive';
+        title.textContent = 'All Collections';
+        subtitle.textContent = 'Click any item to view size availability, posting date, and fabric details.';
+      }
+
+      document.getElementById('item-counter').textContent = `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const discountPct = p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+        return `
+          <article onclick="openProductDetail(${p.id})" class="group cursor-pointer flex flex-col product-card bg-white rounded-xl p-2 border border-transparent hover:border-slate-200/90 hover:shadow-lg">
+            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-[#F8FAFC] border border-slate-100">
+              <img
+                src="${p.img}"
+                onerror="this.src='https://placehold.co/600x800/0B3954/FFFFFF?text=${encodeURIComponent(p.type)}'"
+                alt="${p.title}"
+                loading="lazy"
+                class="product-img w-full h-full object-cover object-center"
+              />
+              ${discountPct > 0 ? `
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-[#1B998B]/95 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                  ${discountPct}% OFF
+                </span>
+              ` : ''}
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#0B3954] text-[10px] font-semibold shadow-xs">
+                ${p.posted}
+              </span>
+            </div>
+
+            <div class="pt-3 px-1 space-y-1 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span>${p.type}</span>
+                  <span class="text-[#1B998B] opacity-0 group-hover:opacity-100 transition-opacity">Quick View →</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-semibold text-[#0B3954] group-hover:text-[#1B998B] transition-colors line-clamp-1 mt-0.5">
+                  ${p.title}
+                </h3>
+              </div>
+
+              <div class="flex items-baseline gap-2 pt-1">
+                <span class="text-sm font-bold text-[#0B3954]">৳ ${p.price.toLocaleString()}</span>
+                ${p.oldPrice > p.price ? `<span class="text-xs text-slate-400 line-through">৳ ${p.oldPrice.toLocaleString()}</span>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProductDetail(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      activeDetailProduct = product;
+      selectedDetailSize = product.sizes && product.sizes.length ? product.sizes[0] : 'Standard';
+
+      const discountPct = product.oldPrice > product.price
+        ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+        : 0;
+      const savings = Math.max(0, product.oldPrice - product.price);
+
+      document.getElementById('detail-breadcrumb').textContent = `${product.category} / ${product.type}`;
+      const imgEl = document.getElementById('detail-img');
+      imgEl.src = product.img;
+      imgEl.onerror = () => { imgEl.src = `https://placehold.co/800x1000/0B3954/FFFFFF?text=${encodeURIComponent(product.title)}`; };
+
+      const badgeEl = document.getElementById('detail-discount-badge');
+      badgeEl.textContent = `${discountPct}% OFF`;
+      badgeEl.classList.toggle('hidden', discountPct <= 0);
+
+      document.getElementById('detail-category').textContent = `${product.category} • ${product.type}`;
+      document.getElementById('detail-posted').textContent = product.posted;
+      document.getElementById('detail-title').textContent = product.title;
+      document.getElementById('detail-price').textContent = `৳ ${product.price.toLocaleString()}`;
+
+      const oldPriceEl = document.getElementById('detail-old-price');
+      oldPriceEl.textContent = `৳ ${product.oldPrice.toLocaleString()}`;
+      oldPriceEl.classList.toggle('hidden', product.oldPrice <= product.price);
+
+      document.getElementById('detail-savings').textContent = savings > 0 ? `Save ৳ ${savings.toLocaleString()}` : '';
+      document.getElementById('detail-desc').textContent = product.desc;
+      document.getElementById('detail-fabric').textContent = product.fabric || 'Premium Export Quality';
+
+      renderDetailSizes();
+
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('product-detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDetailSizes() {
+      if (!activeDetailProduct) return;
+      document.getElementById('selected-size-label').textContent = `Size: ${selectedDetailSize}`;
+      const container = document.getElementById('detail-sizes');
+      container.innerHTML = activeDetailProduct.sizes.map(sz => `
+        <button
+          type="button"
+          onclick="selectDetailSize('${sz}')"
+          class="min-w-[3rem] px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all ${
+            selectedDetailSize === sz
+              ? 'bg-[#0B3954] text-white border-[#0B3954] shadow-xs'
+              : 'bg-white text-[#0B3954] border-slate-200 hover:border-[#1B998B]'
+          }"
+        >
+          ${sz}
+        </button>
+      `).join('');
+    }
+
+    function selectDetailSize(sz) {
+      selectedDetailSize = sz;
+      renderDetailSizes();
+    }
+
+    function closeProductDetail() {
+      document.getElementById('product-detail-view').classList.add('hidden');
+      document.getElementById('storefront-view').classList.remove('hidden');
+      activeDetailProduct = null;
+    }
+
+    function addSelectedToCart() {
+      if (!activeDetailProduct) return;
+      const existing = cart.find(item => item.id === activeDetailProduct.id && item.size === selectedDetailSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: activeDetailProduct.id,
+          title: activeDetailProduct.title,
+          price: activeDetailProduct.price,
+          img: activeDetailProduct.img,
+          size: selectedDetailSize,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`Added "${activeDetailProduct.title}" (${selectedDetailSize}) to bag`);
+      toggleCartDrawer(true);
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        renderCart();
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-drawer-count').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const selectedZoneInput = document.querySelector('input[name="deliveryZone"]:checked');
+      const deliveryZone = selectedZoneInput ? selectedZoneInput.value : 'dhaka';
+      const outsideFee = Number(SHOP_CONFIG.outsideDeliveryFee);
+      const deliveryFee = itemsSubtotal > 0 ? (deliveryZone === 'dhaka' ? 0 : outsideFee) : 0;
+      const grandTotal = itemsSubtotal + deliveryFee;
+
+      document.getElementById('cart-items-subtotal').textContent = `৳ ${itemsSubtotal.toLocaleString()}`;
+      document.getElementById('cart-delivery-label').textContent =
+        deliveryZone === 'dhaka' ? 'Delivery Charge (Free in Only Dhaka)' : `Delivery Charge (Outside Dhaka Only ৳${outsideFee})`;
+      document.getElementById('cart-delivery-fee').textContent =
+        deliveryFee === 0 ? 'FREE (৳ 0)' : `৳ ${deliveryFee.toLocaleString()}`;
+      document.getElementById('cart-subtotal').textContent = `৳ ${grandTotal.toLocaleString()}`;
+      document.getElementById('bkash-payable-amount').textContent = `৳ ${grandTotal.toLocaleString()}`;
+      syncBkashDisplay();
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-14 text-center space-y-2">
+            <p class="font-editorial text-2xl text-[#0B3954]">Your bag is empty</p>
+            <p class="text-xs text-slate-400">Select any item and choose your size to add it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+          <img src="${item.img}" onerror="this.src='https://placehold.co/120x150/0B3954/FFFFFF?text=Item'" class="w-16 h-20 object-cover rounded-lg shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-[#0B3954] truncate">${item.title}</h4>
+            <p class="text-[11px] text-[#1B998B] font-semibold mt-0.5">Size: ${item.size}</p>
+            <p class="text-xs font-bold text-[#0B3954] mt-1">৳ ${(item.price * item.qty).toLocaleString()}</p>
+            <div class="flex items-center gap-2.5 mt-2">
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-white border border-slate-200 text-xs font-bold hover:border-[#0B3954]">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-white border border-slate-200 text-xs font-bold hover:border-[#0B3954]">+</button>
+              <button type="button" onclick="removeCartItem(${idx})" class="ml-auto text-[11px] text-rose-500 hover:underline">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function submitCustomerOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Please add at least one product to your bag first.');
+        return;
+      }
+
+      const waNumber = String(SHOP_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+      if (waNumber.length < 10) {
+        showToast('Shop WhatsApp number is not set yet. Please contact the shop directly.');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const senderBkash = document.getElementById('cust-bkash-sender').value.trim();
+      const trxId = document.getElementById('cust-bkash-trx').value.trim().toUpperCase();
+      const address = document.getElementById('cust-address').value.trim();
+
+      const selectedZoneInput = document.querySelector('input[name="deliveryZone"]:checked');
+      const deliveryZone = selectedZoneInput ? selectedZoneInput.value : 'dhaka';
+      const outsideFee = Number(SHOP_CONFIG.outsideDeliveryFee);
+      const deliveryFee = deliveryZone === 'dhaka' ? 0 : outsideFee;
+      const zoneTag = deliveryZone === 'dhaka' ? 'Dhaka (Free Delivery)' : `Outside Dhaka (৳${deliveryFee})`;
+
+      const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = itemsSubtotal + deliveryFee;
+
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const orderId = `TVM-${String(now.getFullYear()).slice(2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const itemLines = cart.map((i, idx) =>
+        `${idx + 1}. ${i.title} (Size: ${i.size}) × ${i.qty} = ৳${(i.price * i.qty).toLocaleString()}`
+      ).join('\n');
+
+      const message =
+`🛍️ *New Order — Trendvault Mart*
+Order ID: ${orderId}
+
+*Items*
+${itemLines}
+
+Subtotal: ৳${itemsSubtotal.toLocaleString()}
+Delivery: ${zoneTag}
+*Total: ৳${total.toLocaleString()}*
+
+*Customer*
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+
+*bKash Payment*
+Sender: ${senderBkash}
+TrxID: ${trxId}`;
+
+      lastOrderMessage = message;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+      if (SHOP_CONFIG.orderEndpoint) {
+        fetch(SHOP_CONFIG.orderEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            orderId, name, phone, address, zone: zoneTag, senderBkash, trxId,
+            items: itemLines, total: `৳${total}`
+          })
+        }).catch(() => {});
+      }
+
+      document.getElementById('success-order-id').textContent = orderId;
+      document.getElementById('success-wa-link').href = waUrl;
+
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      toggleCartDrawer(false);
+      document.getElementById('order-success-modal').classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function closeOrderSuccess() {
+      document.getElementById('order-success-modal').classList.add('hidden');
+    }
+
+    function copyOrderMessage() {
+      if (lastOrderMessage) copyText(lastOrderMessage, 'Order message copied!');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
