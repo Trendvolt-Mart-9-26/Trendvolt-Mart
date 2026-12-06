@@ -67,14 +67,14 @@
 
   <!-- ==================== TOP ANNOUNCEMENT STRIP ==================== -->
   <div class="bg-[#0B3954] text-white text-[11px] tracking-[0.16em] uppercase py-2 px-4 text-center font-medium">
-    Trendvault Mart • Free Delivery in Only Dhaka • Outside Dhaka Only ?50
+    Trendvault Mart • Free Delivery in Only Dhaka • Outside Dhaka Only ৳50
   </div>
 
   <!-- ==================== STICKY MINIMALIST HEADER ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
       
-      <!-- Brand Logo (Direct Image Link Fixed) -->
+      <!-- Brand Logo -->
       <button onclick="resetToHome()" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
         <img src="https://i.ibb.co.com/84c3QWv/Trendvolt-Mart-Logo.png" alt="Trendvault Mart Logo" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-slate-200 shadow-xs transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://placehold.co/100x100/0B3954/FFFFFF?text=TVM'" />
         <div>
@@ -89,7 +89,7 @@
           type="text"
           id="desktop-search"
           oninput="handleLiveSearch(this.value)"
-          placeholder="Search Hoodie, Jacket, Panjabi, Watch, Shoes..."
+          placeholder="Search Hoodie, Jacket, Sweatshirt, Panjabi, Watch..."
           autocomplete="off"
           class="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#1B998B] focus:bg-white rounded-full py-2.5 pl-4 pr-20 text-xs text-[#0B3954] placeholder:text-slate-400 focus:outline-none transition-all"
         />
@@ -99,7 +99,7 @@
           class="hidden absolute right-9 text-[11px] font-semibold text-slate-400 hover:text-[#0B3954] px-1.5"
           title="Clear Search"
         >
-          ?
+          ✕
         </button>
         <svg class="w-4 h-4 text-[#0B3954]/50 absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
@@ -130,7 +130,7 @@
           type="text"
           id="mobile-search"
           oninput="handleLiveSearch(this.value)"
-          placeholder="Search Hoodie, Jacket, Panjabi, Shoes..."
+          placeholder="Search Hoodie, Jacket, Sweatshirt, Shoes..."
           autocomplete="off"
           class="w-full bg-[#F8FAFC] border border-slate-200 focus:border-[#1B998B] focus:bg-white rounded-full py-2 pl-4 pr-16 text-xs text-[#0B3954] placeholder:text-slate-400 focus:outline-none"
         />
@@ -139,7 +139,7 @@
           onclick="clearSearch()"
           class="hidden absolute right-8 text-xs font-bold text-slate-400 hover:text-[#0B3954] px-1.5"
         >
-          ?
+          ✕
         </button>
         <svg class="w-3.5 h-3.5 text-[#0B3954]/50 absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35" stroke-linecap="round"/>
@@ -208,8 +208,8 @@
           <p id="section-subtitle" class="text-xs text-slate-500 mt-1">Click any item to view size availability, posting date, and fabric details.</p>
         </div>
         <div class="flex items-center gap-3">
-          <button id="inline-clear-search" onclick="clearSearch()" class="hidden px-4 py-2 rounded-full bg-slate-100 hover:bg-[#0B3954] text-[#0B3954] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">? Clear Search</button>
-          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">37 Items</span>
+          <button id="inline-clear-search" onclick="clearSearch()" class="hidden px-4 py-2 rounded-full bg-slate-100 hover:bg-[#0B3954] text-[#0B3954] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">✕ Clear Search</button>
+          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">39 Items</span>
         </div>
       </div>
 
@@ -222,7 +222,7 @@
 
       <div id="empty-search-box" class="hidden py-16 text-center space-y-3 bg-[#F8FAFC] rounded-xl border border-slate-200/70">
         <p class="font-editorial text-2xl font-semibold text-[#0B3954]">No matching items found</p>
-        <p class="text-xs text-slate-500">Try searching for Hoodie, Jacket, Panjabi, Three Piece, Shoes, Watch, or T-shirt.</p>
+        <p class="text-xs text-slate-500">Try searching for Hoodie, Jacket, Sweatshirt, Panjabi, Shoes, Watch, or T-shirt.</p>
         <div class="pt-2">
           <button onclick="clearSearch()" class="px-5 py-2.5 bg-[#0B3954] text-white text-xs font-semibold uppercase tracking-widest rounded hover:bg-[#1B998B] transition-colors">Show All Products</button>
         </div>
@@ -234,7 +234,7 @@
   <section id="product-detail-view" class="hidden flex-1 bg-white fade-in">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
       <div class="flex items-center justify-between pb-5 mb-8 border-b border-slate-200/80">
-        <button onclick="closeProductDetail()" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B3954] hover:text-[#1B998B] transition-colors"><span>? Back to Shop</span></button>
+        <button onclick="closeProductDetail()" class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#0B3954] hover:text-[#1B998B] transition-colors"><span>← Back to Shop</span></button>
         <span id="detail-breadcrumb" class="text-[11px] uppercase tracking-widest text-slate-400">Store / Item</span>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -254,9 +254,9 @@
             <h1 id="detail-title" class="font-editorial text-3xl sm:text-4xl font-semibold text-[#0B3954] leading-tight">Product Title</h1>
           </div>
           <div class="p-4 rounded-lg bg-[#F8FAFC] border border-slate-200/80 flex items-baseline gap-3.5">
-            <span id="detail-price" class="text-2xl sm:text-3xl font-bold text-[#0B3954]">? 1,250</span>
-            <span id="detail-old-price" class="text-base text-slate-400 line-through">? 1,850</span>
-            <span id="detail-savings" class="ml-auto text-xs font-bold text-[#1B998B] uppercase tracking-wider">Save ? 600</span>
+            <span id="detail-price" class="text-2xl sm:text-3xl font-bold text-[#0B3954]">৳ 1,250</span>
+            <span id="detail-old-price" class="text-base text-slate-400 line-through">৳ 1,850</span>
+            <span id="detail-savings" class="ml-auto text-xs font-bold text-[#1B998B] uppercase tracking-wider">Save ৳ 600</span>
           </div>
           <div class="space-y-2.5">
             <div class="flex items-center justify-between">
@@ -296,7 +296,7 @@
         <h2 class="font-editorial text-2xl font-semibold text-[#0B3954]">Shopping Bag</h2>
         <p id="cart-drawer-count" class="text-xs text-slate-500">0 items selected</p>
       </div>
-      <button onclick="toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-[#0B3954] text-lg font-bold">?</button>
+      <button onclick="toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-[#0B3954] text-lg font-bold">✕</button>
     </div>
 
     <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
@@ -309,14 +309,14 @@
             <input type="radio" name="deliveryZone" value="dhaka" checked onchange="renderCart()" class="accent-[#1B998B]" />
             <div>
               <span class="block text-[11px] font-bold text-[#0B3954]">Only Dhaka</span>
-              <span class="block text-[10px] font-semibold text-[#1B998B]">Free Delivery (?0)</span>
+              <span class="block text-[10px] font-semibold text-[#1B998B]">Free Delivery (৳0)</span>
             </div>
           </label>
           <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-white cursor-pointer has-[:checked]:border-[#1B998B] has-[:checked]:bg-[#1B998B]/5">
             <input type="radio" name="deliveryZone" value="outside" onchange="renderCart()" class="accent-[#1B998B]" />
             <div>
               <span class="block text-[11px] font-bold text-[#0B3954]">Outside Dhaka</span>
-              <span class="block text-[10px] font-semibold text-slate-600">Only ?50</span>
+              <span class="block text-[10px] font-semibold text-slate-600">Only ৳50</span>
             </div>
           </label>
         </div>
@@ -325,15 +325,15 @@
       <div class="space-y-1 text-xs border-b border-slate-200/80 pb-2.5">
         <div class="flex items-center justify-between text-slate-500">
           <span>Products Subtotal</span>
-          <span id="cart-items-subtotal" class="font-semibold text-[#0B3954]">? 0</span>
+          <span id="cart-items-subtotal" class="font-semibold text-[#0B3954]">৳ 0</span>
         </div>
         <div class="flex items-center justify-between text-slate-500">
           <span id="cart-delivery-label">Delivery Charge (Free in Only Dhaka)</span>
-          <span id="cart-delivery-fee" class="font-semibold text-[#1B998B]">FREE (? 0)</span>
+          <span id="cart-delivery-fee" class="font-semibold text-[#1B998B]">FREE (৳ 0)</span>
         </div>
         <div class="flex items-center justify-between pt-1">
           <span class="text-xs font-bold uppercase tracking-wider text-[#0B3954]">Total Payable Amount</span>
-          <span id="cart-subtotal" class="text-lg font-bold text-[#0B3954]">? 0</span>
+          <span id="cart-subtotal" class="text-lg font-bold text-[#0B3954]">৳ 0</span>
         </div>
       </div>
 
@@ -350,7 +350,7 @@
           <span id="checkout-bkash-number" class="text-sm font-extrabold tracking-wider text-pink-700 select-all">01700-000000</span>
         </div>
         <p class="text-[11px] text-pink-900 leading-relaxed">
-          ??????? ??? ????? <strong>bKash</strong> ???????? ??? <strong id="bkash-payable-amount" class="underline">? 0</strong> ???? Send Money / Payment ??? ???? ????? ????? ??????? ? Transaction ID (TrxID) ????
+          অনুগ্রহ করে উপরের <strong>bKash</strong> নাম্বারে মোট <strong id="bkash-payable-amount" class="underline">৳ 0</strong> টাকা Send Money / Payment করে নিচে আপনার বিকাশ নাম্বার ও Transaction ID (TrxID) দিন।
         </p>
       </div>
 
@@ -368,7 +368,7 @@
         Confirm Order &amp; Send on WhatsApp
       </button>
       <p class="text-[11px] text-slate-500 leading-relaxed text-center">
-        ?????? ??????? ???? ?? WhatsApp ????? — ??????? <strong>Send</strong> ????? ????? ?????? ?????? ???? ????????
+        অর্ডার কনফার্ম করার পর WhatsApp খুলবে — মেসেজটি <strong>Send</strong> করলেই আপনার অর্ডার আমাদের কাছে পৌঁছাবে।
       </p>
     </form>
   </aside>
@@ -376,10 +376,10 @@
   <!-- ==================== ORDER SUCCESS MODAL ==================== -->
   <div id="order-success-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#0B3954]/60">
     <div class="bg-white w-full max-w-sm rounded-2xl p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-4 fade-in text-center">
-      <h3 class="font-editorial text-2xl font-semibold text-[#0B3954]">?????? ???? ??????</h3>
+      <h3 class="font-editorial text-2xl font-semibold text-[#0B3954]">অর্ডার তৈরি হয়েছে</h3>
       <p class="text-xs text-slate-500">Order ID: <strong id="success-order-id" class="text-[#0B3954]"></strong></p>
       <p class="text-sm text-slate-600 leading-relaxed">
-        ?????? ??????? ???? <strong>WhatsApp</strong>-? ??? ??????? <strong>Send</strong> ????? Send ?? ???? ???? ????? ?????? ??? ???
+        অর্ডার কনফার্ম করতে <strong>WhatsApp</strong>-এ আসা মেসেজটি <strong>Send</strong> করুন। Send না করলে আমরা আপনার অর্ডার পাব না।
       </p>
       <a id="success-wa-link" href="#" target="_blank" rel="noopener" class="block w-full py-3 bg-[#1B998B] hover:bg-[#0B3954] text-white text-xs font-bold uppercase tracking-[0.16em] rounded-lg transition-colors">Open WhatsApp</a>
       <button type="button" onclick="copyOrderMessage()" class="w-full py-2.5 border border-slate-200 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold rounded-lg transition-colors">Copy order message</button>
@@ -413,7 +413,7 @@
       </div>
       <div class="space-y-2.5">
         <h4 class="text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">Delivery & Support</h4>
-        <p class="text-xs text-slate-300">Free Delivery in Only Dhaka • Outside Dhaka Only ?50</p>
+        <p class="text-xs text-slate-300">Free Delivery in Only Dhaka • Outside Dhaka Only ৳50</p>
         <p class="text-xs text-slate-400">© 2026 Trendvault Mart. All rights reserved.</p>
       </div>
     </div>
@@ -430,13 +430,39 @@
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     const SHOP_CONFIG = {
-      whatsappNumber: '8801XXXXXXXXX', // ????? ??????????? ??????? ???
-      bkashNumber: '01700-000000',      // ????? ????? ???????
+      whatsappNumber: '8801XXXXXXXXX', // আপনার হোয়াটসঅ্যাপ নাম্বার দিন
+      bkashNumber: '01700-000000',      // আপনার বিকাশ নাম্বার
       bkashType: 'Personal',
       outsideDeliveryFee: 50
     };
 
     const products = [
+      {
+        id: 39,
+        title: "Jeep Spirit Graphic Winter Hoodie",
+        category: "Winter & Jackets",
+        type: "Hoodie",
+        price: 749,
+        oldPrice: 1250,
+        posted: "Just now",
+        sizes: ["M", "L", "XL", "XXL"],
+        fabric: "Premium Fleece Cotton (300 GSM Heavyweight)",
+        img: "https://shopbasebd.com/public/uploads/shop/products/1794942066_L_5.jpeg",
+        desc: "300 GSM heavyweight premium fleece cotton winter hoodie with Jeep Spirit DTF graphic print. Regular fit, hooded neck, full sleeve, soft, warm & breathable. Sizes: M (Chest 39\", Length 27\"), L (Chest 41\", Length 28\"), XL (Chest 43\", Length 29\"), XXL (Chest 45\", Length 30\")."
+      },
+      {
+        id: 38,
+        title: "Stylish Ladies Sweatshirt",
+        category: "Women",
+        type: "Sweatshirt",
+        price: 650,
+        oldPrice: 1050,
+        posted: "Just now",
+        sizes: ["M", "L", "XL", "XXL"],
+        fabric: "Phillies Cotton (290+ GSM)",
+        img: "https://shopbasebd.com/public/uploads/shop/products/1794940921_L_2.jpeg",
+        desc: "Premium Cotton fabric stylish graphic printed Ladies Sweatshirt for casual trendy look. M (Length 27\", Chest 38\"), L (Length 28\", Chest 40\"), XL (Length 29\", Chest 42\"), XXL (Length 30\", Chest 44\")."
+      },
       {
         id: 37,
         title: "Exclusive Padding Jacket for Men",
@@ -528,7 +554,7 @@
     }
 
     function renderQuickFilterPills() {
-      const quickTypes = ["Hoodie", "Jacket", "Jersey", "Sweater", "Panjabi", "Three Piece", "Shoes", "Watch", "T-shirt"];
+      const quickTypes = ["Hoodie", "Jacket", "Sweatshirt", "Jersey", "Sweater", "Panjabi", "Three Piece", "Shoes", "Watch", "T-shirt"];
       const container = document.getElementById('quick-filter-pills');
       if(!container) return;
       container.innerHTML = quickTypes.map(item => `
@@ -628,3 +654,370 @@
       let q = raw.trim().toLowerCase();
       const aliases = {
         'houdie': 'hoodie', 'houdies': 'hoodie', 'seawter': 'sweater', 'sweter': 'sweater',
+        'shaket': 'shacket', 'braclet': 'bracelet', 'cats': 'caps', 'cat': 'caps', 'cap': 'caps',
+        'tshirt': 't-shirt', 't shirt': 't-shirt', '3 piece': 'three piece', '2 piece': 'two piece',
+        'panjabi': 'panjabi', 'punjabi': 'panjabi', 'watch': 'watch', 'smart watch': 'smartwatch',
+        'earbud': 'earbuds', 'sunglass': 'sunglasses', 'loafer': 'shoes', 'sweatshirt': 'sweatshirt'
+      };
+      return aliases[q] || q;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyBox = document.getElementById('empty-search-box');
+      const hero = document.getElementById('home-hero');
+      const normalizedQ = normalizeSearchTerm(searchQuery);
+
+      const isHomeView = activeCategory === 'All' && !normalizedQ;
+      hero.classList.toggle('hidden', !isHomeView);
+
+      const filtered = products.filter(p => {
+        const matchesCat = activeCategory === 'All' || p.category === activeCategory;
+        if (!normalizedQ) return matchesCat;
+        const haystack = `${p.title} ${p.type} ${p.category} ${p.desc} ${p.fabric}`.toLowerCase();
+        return matchesCat && haystack.includes(normalizedQ);
+      });
+
+      const eyebrow = document.getElementById('section-eyebrow');
+      const title = document.getElementById('section-title');
+      const subtitle = document.getElementById('section-subtitle');
+
+      if (normalizedQ) {
+        eyebrow.textContent = 'Live Search Results';
+        title.textContent = `Showing results for "${searchQuery}"`;
+        subtitle.textContent = `Found ${filtered.length} matching item(s) across Trendvault Mart.`;
+      } else if (activeCategory !== 'All') {
+        eyebrow.textContent = 'Curated Department';
+        title.textContent = activeCategory;
+        subtitle.textContent = `Explore our ${activeCategory} pieces with exclusive discount pricing.`;
+      } else {
+        eyebrow.textContent = 'Complete Archive';
+        title.textContent = 'All Collections';
+        subtitle.textContent = 'Click any item to view size availability, posting date, and fabric details.';
+      }
+
+      document.getElementById('item-counter').textContent = `${filtered.length} ${filtered.length === 1 ? 'Item' : 'Items'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const discountPct = p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+        return `
+          <article onclick="openProductDetail(${p.id})" class="group cursor-pointer flex flex-col product-card bg-white rounded-xl p-2 border border-transparent hover:border-slate-200/90 hover:shadow-lg">
+            <div class="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-[#F8FAFC] border border-slate-100">
+              <img
+                src="${p.img}"
+                onerror="this.src='https://placehold.co/600x800/0B3954/FFFFFF?text=${encodeURIComponent(p.type)}'"
+                alt="${p.title}"
+                loading="lazy"
+                class="product-img w-full h-full object-cover object-center"
+              />
+              ${discountPct > 0 ? `
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-[#1B998B]/95 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider shadow-xs">
+                  ${discountPct}% OFF
+                </span>
+              ` : ''}
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-md bg-white/90 backdrop-blur-xs text-[#0B3954] text-[10px] font-semibold shadow-xs">
+                ${p.posted}
+              </span>
+            </div>
+
+            <div class="pt-3 px-1 space-y-1 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <span>${p.type}</span>
+                  <span class="text-[#1B998B] opacity-0 group-hover:opacity-100 transition-opacity">Quick View →</span>
+                </div>
+                <h3 class="text-xs sm:text-sm font-semibold text-[#0B3954] group-hover:text-[#1B998B] transition-colors line-clamp-1 mt-0.5">
+                  ${p.title}
+                </h3>
+              </div>
+
+              <div class="flex items-baseline gap-2 pt-1">
+                <span class="text-sm font-bold text-[#0B3954]">৳ ${p.price.toLocaleString()}</span>
+                ${p.oldPrice > p.price ? `<span class="text-xs text-slate-400 line-through">৳ ${p.oldPrice.toLocaleString()}</span>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openProductDetail(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      activeDetailProduct = product;
+      selectedDetailSize = product.sizes && product.sizes.length ? product.sizes[0] : 'Standard';
+
+      const discountPct = product.oldPrice > product.price
+        ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
+        : 0;
+      const savings = Math.max(0, product.oldPrice - product.price);
+
+      document.getElementById('detail-breadcrumb').textContent = `${product.category} / ${product.type}`;
+      const imgEl = document.getElementById('detail-img');
+      imgEl.src = product.img;
+      imgEl.onerror = () => { imgEl.src = `https://placehold.co/800x1000/0B3954/FFFFFF?text=${encodeURIComponent(product.title)}`; };
+
+      const badgeEl = document.getElementById('detail-discount-badge');
+      badgeEl.textContent = `${discountPct}% OFF`;
+      badgeEl.classList.toggle('hidden', discountPct <= 0);
+
+      document.getElementById('detail-category').textContent = `${product.category} • ${product.type}`;
+      document.getElementById('detail-posted').textContent = product.posted;
+      document.getElementById('detail-title').textContent = product.title;
+      document.getElementById('detail-price').textContent = `৳ ${product.price.toLocaleString()}`;
+
+      const oldPriceEl = document.getElementById('detail-old-price');
+      oldPriceEl.textContent = `৳ ${product.oldPrice.toLocaleString()}`;
+      oldPriceEl.classList.toggle('hidden', product.oldPrice <= product.price);
+
+      document.getElementById('detail-savings').textContent = savings > 0 ? `Save ৳ ${savings.toLocaleString()}` : '';
+      document.getElementById('detail-desc').textContent = product.desc;
+      document.getElementById('detail-fabric').textContent = product.fabric || 'Premium Export Quality';
+
+      renderDetailSizes();
+
+      document.getElementById('storefront-view').classList.add('hidden');
+      document.getElementById('product-detail-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderDetailSizes() {
+      if (!activeDetailProduct) return;
+      document.getElementById('selected-size-label').textContent = `Size: ${selectedDetailSize}`;
+      const container = document.getElementById('detail-sizes');
+      container.innerHTML = activeDetailProduct.sizes.map(sz => `
+        <button
+          type="button"
+          onclick="selectDetailSize('${sz}')"
+          class="min-w-[3rem] px-4 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider border transition-all ${
+            selectedDetailSize === sz
+              ? 'bg-[#0B3954] text-white border-[#0B3954] shadow-xs'
+              : 'bg-white text-[#0B3954] border-slate-200 hover:border-[#1B998B]'
+          }"
+        >
+          ${sz}
+        </button>
+      `).join('');
+    }
+
+    function selectDetailSize(sz) {
+      selectedDetailSize = sz;
+      renderDetailSizes();
+    }
+
+    function closeProductDetail() {
+      document.getElementById('product-detail-view').classList.add('hidden');
+      document.getElementById('storefront-view').classList.remove('hidden');
+      activeDetailProduct = null;
+    }
+
+    function addSelectedToCart() {
+      if (!activeDetailProduct) return;
+      const existing = cart.find(item => item.id === activeDetailProduct.id && item.size === selectedDetailSize);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: activeDetailProduct.id,
+          title: activeDetailProduct.title,
+          price: activeDetailProduct.price,
+          img: activeDetailProduct.img,
+          size: selectedDetailSize,
+          qty: 1
+        });
+      }
+      updateCartUI();
+      showToast(`Added "${activeDetailProduct.title}" (${selectedDetailSize}) to bag`);
+      toggleCartDrawer(true);
+    }
+
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        renderCart();
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('cart-drawer-count').textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items-container');
+      const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const selectedZoneInput = document.querySelector('input[name="deliveryZone"]:checked');
+      const deliveryZone = selectedZoneInput ? selectedZoneInput.value : 'dhaka';
+      const outsideFee = Number(SHOP_CONFIG.outsideDeliveryFee);
+      const deliveryFee = itemsSubtotal > 0 ? (deliveryZone === 'dhaka' ? 0 : outsideFee) : 0;
+      const grandTotal = itemsSubtotal + deliveryFee;
+
+      document.getElementById('cart-items-subtotal').textContent = `৳ ${itemsSubtotal.toLocaleString()}`;
+      document.getElementById('cart-delivery-label').textContent =
+        deliveryZone === 'dhaka' ? 'Delivery Charge (Free in Only Dhaka)' : `Delivery Charge (Outside Dhaka Only ৳${outsideFee})`;
+      document.getElementById('cart-delivery-fee').textContent =
+        deliveryFee === 0 ? 'FREE (৳ 0)' : `৳ ${deliveryFee.toLocaleString()}`;
+      document.getElementById('cart-subtotal').textContent = `৳ ${grandTotal.toLocaleString()}`;
+      document.getElementById('bkash-payable-amount').textContent = `৳ ${grandTotal.toLocaleString()}`;
+      syncBkashDisplay();
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="py-14 text-center space-y-2">
+            <p class="font-editorial text-2xl text-[#0B3954]">Your bag is empty</p>
+            <p class="text-xs text-slate-400">Select any item and choose your size to add it here.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3.5 p-3 rounded-xl bg-[#F8FAFC] border border-slate-200/70">
+          <img src="${item.img}" onerror="this.src='https://placehold.co/120x150/0B3954/FFFFFF?text=Item'" class="w-16 h-20 object-cover rounded-lg shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="text-xs font-bold text-[#0B3954] truncate">${item.title}</h4>
+            <p class="text-[11px] text-[#1B998B] font-semibold mt-0.5">Size: ${item.size}</p>
+            <p class="text-xs font-bold text-[#0B3954] mt-1">৳ ${(item.price * item.qty).toLocaleString()}</p>
+            <div class="flex items-center gap-2.5 mt-2">
+              <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-white border border-slate-200 text-xs font-bold hover:border-[#0B3954]">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-white border border-slate-200 text-xs font-bold hover:border-[#0B3954]">+</button>
+              <button type="button" onclick="removeCartItem(${idx})" class="ml-auto text-[11px] text-rose-500 hover:underline">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function changeCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function submitCustomerOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast('Please add at least one product to your bag first.');
+        return;
+      }
+
+      const waNumber = String(SHOP_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+      if (waNumber.length < 10) {
+        showToast('Shop WhatsApp number is not set yet. Please contact the shop directly.');
+        return;
+      }
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const senderBkash = document.getElementById('cust-bkash-sender').value.trim();
+      const trxId = document.getElementById('cust-bkash-trx').value.trim().toUpperCase();
+      const address = document.getElementById('cust-address').value.trim();
+
+      const selectedZoneInput = document.querySelector('input[name="deliveryZone"]:checked');
+      const deliveryZone = selectedZoneInput ? selectedZoneInput.value : 'dhaka';
+      const outsideFee = Number(SHOP_CONFIG.outsideDeliveryFee);
+      const deliveryFee = deliveryZone === 'dhaka' ? 0 : outsideFee;
+      const zoneTag = deliveryZone === 'dhaka' ? 'Dhaka (Free Delivery)' : `Outside Dhaka (৳${deliveryFee})`;
+
+      const itemsSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = itemsSubtotal + deliveryFee;
+
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const orderId = `TVM-${String(now.getFullYear()).slice(2)}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+      const itemLines = cart.map((i, idx) =>
+        `${idx + 1}. ${i.title} (Size: ${i.size}) × ${i.qty} = ৳${(i.price * i.qty).toLocaleString()}`
+      ).join('\n');
+
+      const message =
+`🛍️ *New Order — Trendvault Mart*
+Order ID: ${orderId}
+
+*Items*
+${itemLines}
+
+Subtotal: ৳${itemsSubtotal.toLocaleString()}
+Delivery: ${zoneTag}
+*Total: ৳${total.toLocaleString()}*
+
+*Customer*
+Name: ${name}
+Phone: ${phone}
+Address: ${address}
+
+*bKash Payment*
+Sender: ${senderBkash}
+TrxID: ${trxId}`;
+
+      lastOrderMessage = message;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+
+      if (SHOP_CONFIG.orderEndpoint) {
+        fetch(SHOP_CONFIG.orderEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            orderId, name, phone, address, zone: zoneTag, senderBkash, trxId,
+            items: itemLines, total: `৳${total}`
+          })
+        }).catch(() => {});
+      }
+
+      document.getElementById('success-order-id').textContent = orderId;
+      document.getElementById('success-wa-link').href = waUrl;
+
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      toggleCartDrawer(false);
+      document.getElementById('order-success-modal').classList.remove('hidden');
+
+      window.open(waUrl, '_blank', 'noopener');
+    }
+
+    function closeOrderSuccess() {
+      document.getElementById('order-success-modal').classList.add('hidden');
+    }
+
+    function copyOrderMessage() {
+      if (lastOrderMessage) copyText(lastOrderMessage, 'Order message copied!');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
