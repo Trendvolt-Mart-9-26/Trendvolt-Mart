@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trendvault Mart — Minimalist Fashion & Lifestyle</title>
-  <meta name="description" content="Trendvault Mart: online shop in Bangladesh for minimalist fashion & lifestyle — menswear, womenswear, ethnic wear, jackets, watches, shoes and accessories. Free delivery in Dhaka, pay with bKash.">
+  <meta name="description" content="Trendvault Mart: online shop in Bangladesh for minimalist fashion & lifestyle — menswear, womenswear, ethnic wear, jackets, watches, shoes and accessories. Free delivery in Dhaka, pay with bKash or Nagad.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0B3954">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Trendvault Mart">
   <meta property="og:title" content="Trendvault Mart — Minimalist Fashion & Lifestyle">
-  <meta property="og:description" content="Menswear, womenswear, ethnic wear, jackets, watches, shoes and accessories. Free delivery in Dhaka, pay with bKash.">
+  <meta property="og:description" content="Menswear, womenswear, ethnic wear, jackets, watches, shoes and accessories. Free delivery in Dhaka, pay with bKash or Nagad.">
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Store","name":"Trendvault Mart","description":"Minimalist fashion & lifestyle online shop in Bangladesh.","areaServed":"BD","currenciesAccepted":"BDT","paymentAccepted":"bKash"}
+  {"@context":"https://schema.org","@type":"Store","name":"Trendvault Mart","description":"Minimalist fashion & lifestyle online shop in Bangladesh.","areaServed":"BD","currenciesAccepted":"BDT","paymentAccepted":"bKash, Nagad"}
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,7 +76,36 @@
       
       <!-- Brand Logo -->
       <button onclick="resetToHome()" class="flex items-center gap-3 text-left group focus:outline-none shrink-0">
-        <img src="https://i.ibb.co.com/84c3QWv/Trendvolt-Mart-Logo.png" alt="Trendvault Mart Logo" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-slate-200 shadow-xs transition-transform duration-300 group-hover:scale-105" onerror="this.src='https://placehold.co/100x100/0B3954/FFFFFF?text=TVM'" />
+        <div class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-slate-200 shadow-xs bg-[#F1F5F9] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <img src="Trendvolt Mart Logo.png" alt="Trendvault Mart Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <!-- Custom SVG Matching Uploaded Trendvault Mart Logo -->
+          <svg class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="tvmGrad" x1="25" y1="85" x2="95" y2="25" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0B3954"/>
+                <stop offset="100%" stop-color="#2EC4B6"/>
+              </linearGradient>
+              <radialGradient id="tvmBg" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#E2E8F0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="59" fill="url(#tvmBg)"/>
+            <!-- TV Monogram -->
+            <path d="M40 34H67L63 41H55L49 62H41L47 41H37L40 34Z" fill="#0B3954"/>
+            <path d="M58 34H66L67 52L78 34H86L70 62H61L58 34Z" fill="url(#tvmGrad)"/>
+            <!-- Cart Frame & Wheels -->
+            <path d="M31 44H39L47 68H76L83 49" stroke="url(#tvmGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="52" cy="75" r="4" stroke="#0B3954" stroke-width="3" fill="white"/>
+            <circle cx="71" cy="75" r="4" stroke="#1B998B" stroke-width="3" fill="white"/>
+            <!-- Upward Arrow Swoosh -->
+            <path d="M36 56C47 64 68 55 86 32" stroke="url(#tvmGrad)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M76 31L90 26L88 41L76 31Z" fill="#1B998B"/>
+            <!-- Brand Text -->
+            <text x="60" y="92" text-anchor="middle" fill="#0B3954" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.5" letter-spacing="-0.3">Trendvault</text>
+            <text x="60" y="104" text-anchor="middle" fill="#0B3954" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="11">Mart</text>
+          </svg>
+        </div>
         <div>
           <span class="block text-lg sm:text-xl font-bold tracking-tight text-[#0B3954] leading-none">Trendvault</span>
           <span class="block text-[11px] font-semibold uppercase tracking-[0.26em] text-[#1B998B] mt-0.5">Mart</span>
@@ -321,36 +350,36 @@
           </label>
         </div>
       </div>
+      <div class="p-3 rounded-xl bg-pink-50/90 border border-pink-200 space-y-2" id="payment-instruction-card">
+        <div class="space-y-1">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-500">Select Payment Method</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-slate-200 bg-white cursor-pointer has-[:checked]:border-pink-500 has-[:checked]:bg-pink-600 has-[:checked]:text-white text-[#0B3954] transition-all">
+              <input type="radio" name="paymentMethod" value="bKash" checked onchange="syncPaymentDisplay()" class="sr-only" />
+              <span class="w-2 h-2 rounded-full bg-current"></span>
+              <span class="text-xs font-extrabold tracking-wide">bKash</span>
+            </label>
+            <label class="flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-slate-200 bg-white cursor-pointer has-[:checked]:border-orange-500 has-[:checked]:bg-orange-600 has-[:checked]:text-white text-[#0B3954] transition-all">
+              <input type="radio" name="paymentMethod" value="Nagad" onchange="syncPaymentDisplay()" class="sr-only" />
+              <span class="w-2 h-2 rounded-full bg-current"></span>
+              <span class="text-xs font-extrabold tracking-wide">Nagad</span>
+            </label>
+          </div>
+        </div>
 
-      <div class="space-y-1 text-xs border-b border-slate-200/80 pb-2.5">
-        <div class="flex items-center justify-between text-slate-500">
-          <span>Products Subtotal</span>
-          <span id="cart-items-subtotal" class="font-semibold text-[#0B3954]">৳ 0</span>
-        </div>
-        <div class="flex items-center justify-between text-slate-500">
-          <span id="cart-delivery-label">Delivery Charge (Free in Only Dhaka)</span>
-          <span id="cart-delivery-fee" class="font-semibold text-[#1B998B]">FREE (৳ 0)</span>
-        </div>
         <div class="flex items-center justify-between pt-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#0B3954]">Total Payable Amount</span>
-          <span id="cart-subtotal" class="text-lg font-bold text-[#0B3954]">৳ 0</span>
-        </div>
-      </div>
-
-      <div class="p-3 rounded-xl bg-pink-50/90 border border-pink-200 space-y-2">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-pink-700 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-pink-600 animate-pulse"></span>
-            bKash Payment (<span id="bkash-account-type-display">Personal</span>)
+          <span id="payment-method-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-pink-700 flex items-center gap-1.5">
+            <span id="payment-pulse-dot" class="w-2 h-2 rounded-full bg-pink-600 animate-pulse"></span>
+            <span id="payment-method-title">bKash Payment</span> (<span id="payment-account-type-display">Personal</span>)
           </span>
-          <button type="button" onclick="copyBkashNumber()" class="px-2.5 py-1 rounded bg-pink-600 hover:bg-pink-700 text-white text-[10px] font-bold uppercase tracking-wider transition-colors">Copy Number</button>
+          <button type="button" id="copy-payment-btn" onclick="copyPaymentNumber()" class="px-2.5 py-1 rounded bg-pink-600 hover:bg-pink-700 text-white text-[10px] font-bold uppercase tracking-wider transition-colors">Copy Number</button>
         </div>
-        <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-pink-200/80">
-          <span class="text-[11px] text-slate-500 font-medium">bKash Number:</span>
-          <span id="checkout-bkash-number" class="text-sm font-extrabold tracking-wider text-pink-700 select-all">01700-000000</span>
+        <div id="payment-number-box" class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-pink-200/80">
+          <span id="payment-number-label" class="text-[11px] text-slate-500 font-medium">bKash Number:</span>
+          <span id="checkout-payment-number" class="text-sm font-extrabold tracking-wider text-pink-700 select-all">01700-000000</span>
         </div>
-        <p class="text-[11px] text-pink-900 leading-relaxed">
-          অনুগ্রহ করে উপরের <strong>bKash</strong> নাম্বারে মোট <strong id="bkash-payable-amount" class="underline">৳ 0</strong> টাকা Send Money / Payment করে নিচে আপনার বিকাশ নাম্বার ও Transaction ID (TrxID) দিন।
+        <p id="payment-instruction-text" class="text-[11px] text-pink-900 leading-relaxed">
+          অনুগ্রহ করে উপরের <strong id="payment-method-bn">bKash</strong> নাম্বারে মোট <strong id="payment-payable-amount" class="underline">৳ 0</strong> টাকা Send Money / Payment করে নিচে আপনার বিকাশ নাম্বার ও Transaction ID (TrxID) দিন।
         </p>
       </div>
 
@@ -358,8 +387,8 @@
         <input type="text" id="cust-name" required placeholder="Your Full Name" class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B998B]" />
         <input type="tel" id="cust-phone" required placeholder="Your Mobile Number (01XXX-XXXXXX)" class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B998B]" />
         <div class="grid grid-cols-2 gap-2">
-          <input type="tel" id="cust-bkash-sender" required placeholder="Sender bKash Number" class="w-full px-3 py-2 text-xs bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
-          <input type="text" id="cust-bkash-trx" required placeholder="bKash TrxID (e.g. 9G7H2K)" class="w-full px-3 py-2 text-xs bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500 uppercase" />
+          <input type="tel" id="cust-payment-sender" required placeholder="Sender bKash Number" class="w-full px-3 py-2 text-xs bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500" />
+          <input type="text" id="cust-payment-trx" required placeholder="bKash TrxID (e.g. 9G7H2K)" class="w-full px-3 py-2 text-xs bg-white border border-pink-200 rounded-lg focus:outline-none focus:border-pink-500 uppercase" />
         </div>
         <input type="text" id="cust-address" required placeholder="Full Delivery Address (Dhaka / Outside Dhaka)" class="w-full px-3.5 py-2 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#1B998B]" />
       </div>
@@ -392,7 +421,21 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="space-y-3">
         <div class="flex items-center gap-2.5">
-          <img src="https://i.ibb.co.com/84c3QWv/Trendvolt-Mart-Logo.png" alt="Trendvault Mart Logo" class="w-8 h-8 rounded-full object-cover border border-white/20" />
+          <div class="w-9 h-9 rounded-full overflow-hidden border border-white/20 bg-[#F1F5F9] flex items-center justify-center shrink-0">
+            <img src="Trendvolt Mart Logo.png" alt="Trendvault Mart Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <svg class="hidden w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="59" fill="#F1F5F9"/>
+              <path d="M40 34H67L63 41H55L49 62H41L47 41H37L40 34Z" fill="#0B3954"/>
+              <path d="M58 34H66L67 52L78 34H86L70 62H61L58 34Z" fill="#1B998B"/>
+              <path d="M31 44H39L47 68H76L83 49" stroke="#0B3954" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="52" cy="75" r="4" stroke="#0B3954" stroke-width="3" fill="white"/>
+              <circle cx="71" cy="75" r="4" stroke="#1B998B" stroke-width="3" fill="white"/>
+              <path d="M36 56C47 64 68 55 86 32" stroke="#1B998B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M76 31L90 26L88 41L76 31Z" fill="#1B998B"/>
+              <text x="60" y="92" text-anchor="middle" fill="#0B3954" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13.5">Trendvault</text>
+              <text x="60" y="104" text-anchor="middle" fill="#0B3954" font-family="Plus Jakarta Sans, sans-serif" font-weight="500" font-size="11">Mart</text>
+            </svg>
+          </div>
           <span class="text-lg font-bold tracking-tight text-white">Trendvault</span>
           <span class="text-xs font-bold uppercase tracking-[0.24em] text-[#1B998B]">Mart</span>
         </div>
@@ -430,9 +473,11 @@
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     const SHOP_CONFIG = {
-      whatsappNumber: '8801XXXXXXXXX', // আপনার হোয়াটসঅ্যাপ নাম্বার দিন
+      whatsappNumber: '8801XXXXXXXXX', // আপনার হোয়াটসঅ্যাপ নাম্বার দিন
       bkashNumber: '01700-000000',      // আপনার বিকাশ নাম্বার
       bkashType: 'Personal',
+      nagadNumber: '01700-000000',      // আপনার নগদ নাম্বার
+      nagadType: 'Personal',
       outsideDeliveryFee: 50
     };
 
@@ -522,17 +567,76 @@
     let lastOrderMessage = '';
 
     window.addEventListener('DOMContentLoaded', () => {
-      syncBkashDisplay();
+      syncPaymentDisplay();
       renderQuickFilterPills();
       renderProducts();
       updateCartUI();
     });
 
-    function syncBkashDisplay() {
-      const numEl = document.getElementById('checkout-bkash-number');
-      const typeEl = document.getElementById('bkash-account-type-display');
-      if (numEl) numEl.textContent = SHOP_CONFIG.bkashNumber;
-      if (typeEl) typeEl.textContent = SHOP_CONFIG.bkashType;
+    function getSelectedPaymentMethod() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked');
+      return selected ? selected.value : 'bKash';
+    }
+
+    function syncPaymentDisplay() {
+      const method = getSelectedPaymentMethod();
+      const isNagad = method === 'Nagad';
+      const activeNumber = isNagad ? SHOP_CONFIG.nagadNumber : SHOP_CONFIG.bkashNumber;
+      const activeType = isNagad ? SHOP_CONFIG.nagadType : SHOP_CONFIG.bkashType;
+
+      const card = document.getElementById('payment-instruction-card');
+      const badge = document.getElementById('payment-method-badge');
+      const pulseDot = document.getElementById('payment-pulse-dot');
+      const titleEl = document.getElementById('payment-method-title');
+      const typeEl = document.getElementById('payment-account-type-display');
+      const copyBtn = document.getElementById('copy-payment-btn');
+      const numBox = document.getElementById('payment-number-box');
+      const numLabel = document.getElementById('payment-number-label');
+      const numEl = document.getElementById('checkout-payment-number');
+      const instrText = document.getElementById('payment-instruction-text');
+      const methodBn = document.getElementById('payment-method-bn');
+      const senderInput = document.getElementById('cust-payment-sender');
+      const trxInput = document.getElementById('cust-payment-trx');
+
+      if (titleEl) titleEl.textContent = `${method} Payment`;
+      if (typeEl) typeEl.textContent = activeType;
+      if (numLabel) numLabel.textContent = `${method} Number:`;
+      if (numEl) numEl.textContent = activeNumber;
+      if (methodBn) methodBn.textContent = method;
+
+      if (instrText) {
+        const currentAmount = document.getElementById('payment-payable-amount')?.textContent || '৳ 0';
+        instrText.innerHTML = `অনুগ্রহ করে উপরের <strong id="payment-method-bn">${method}</strong> নাম্বারে মোট <strong id="payment-payable-amount" class="underline">${currentAmount}</strong> টাকা Send Money / Payment করে নিচে আপনার ${isNagad ? 'নগদ' : 'বিকাশ'} নাম্বার ও Transaction ID (TrxID) দিন।`;
+      }
+
+      if (senderInput) {
+        senderInput.placeholder = `Sender ${method} Number`;
+        senderInput.className = `w-full px-3 py-2 text-xs bg-white border rounded-lg focus:outline-none ${isNagad ? 'border-orange-200 focus:border-orange-500' : 'border-pink-200 focus:border-pink-500'}`;
+      }
+      if (trxInput) {
+        trxInput.placeholder = `${method} TrxID (e.g. 9G7H2K)`;
+        trxInput.className = `w-full px-3 py-2 text-xs bg-white border rounded-lg focus:outline-none uppercase ${isNagad ? 'border-orange-200 focus:border-orange-500' : 'border-pink-200 focus:border-pink-500'}`;
+      }
+
+      if (card && badge && pulseDot && copyBtn && numBox && numEl && instrText) {
+        if (isNagad) {
+          card.className = 'p-3 rounded-xl bg-orange-50/90 border border-orange-200 space-y-2 transition-colors';
+          badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-orange-700 flex items-center gap-1.5';
+          pulseDot.className = 'w-2 h-2 rounded-full bg-orange-600 animate-pulse';
+          copyBtn.className = 'px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-700 text-white text-[10px] font-bold uppercase tracking-wider transition-colors';
+          numBox.className = 'flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-orange-200/80';
+          numEl.className = 'text-sm font-extrabold tracking-wider text-orange-700 select-all';
+          instrText.className = 'text-[11px] text-orange-950 leading-relaxed';
+        } else {
+          card.className = 'p-3 rounded-xl bg-pink-50/90 border border-pink-200 space-y-2 transition-colors';
+          badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-pink-700 flex items-center gap-1.5';
+          pulseDot.className = 'w-2 h-2 rounded-full bg-pink-600 animate-pulse';
+          copyBtn.className = 'px-2.5 py-1 rounded bg-pink-600 hover:bg-pink-700 text-white text-[10px] font-bold uppercase tracking-wider transition-colors';
+          numBox.className = 'flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-pink-200/80';
+          numEl.className = 'text-sm font-extrabold tracking-wider text-pink-700 select-all';
+          instrText.className = 'text-[11px] text-pink-900 leading-relaxed';
+        }
+      }
     }
 
     function copyText(text, okMsg) {
@@ -549,8 +653,10 @@
       }
     }
 
-    function copyBkashNumber() {
-      copyText(SHOP_CONFIG.bkashNumber, `bKash Number (${SHOP_CONFIG.bkashNumber}) copied!`);
+    function copyPaymentNumber() {
+      const method = getSelectedPaymentMethod();
+      const activeNumber = method === 'Nagad' ? SHOP_CONFIG.nagadNumber : SHOP_CONFIG.bkashNumber;
+      copyText(activeNumber, `${method} Number (${activeNumber}) copied!`);
     }
 
     function renderQuickFilterPills() {
@@ -875,8 +981,9 @@
       document.getElementById('cart-delivery-fee').textContent =
         deliveryFee === 0 ? 'FREE (৳ 0)' : `৳ ${deliveryFee.toLocaleString()}`;
       document.getElementById('cart-subtotal').textContent = `৳ ${grandTotal.toLocaleString()}`;
-      document.getElementById('bkash-payable-amount').textContent = `৳ ${grandTotal.toLocaleString()}`;
-      syncBkashDisplay();
+      syncPaymentDisplay();
+      const payableEl = document.getElementById('payment-payable-amount');
+      if (payableEl) payableEl.textContent = `৳ ${grandTotal.toLocaleString()}`;
 
       if (cart.length === 0) {
         container.innerHTML = `
@@ -933,8 +1040,9 @@
 
       const name = document.getElementById('cust-name').value.trim();
       const phone = document.getElementById('cust-phone').value.trim();
-      const senderBkash = document.getElementById('cust-bkash-sender').value.trim();
-      const trxId = document.getElementById('cust-bkash-trx').value.trim().toUpperCase();
+      const paymentMethod = getSelectedPaymentMethod();
+      const senderNumber = document.getElementById('cust-payment-sender').value.trim();
+      const trxId = document.getElementById('cust-payment-trx').value.trim().toUpperCase();
       const address = document.getElementById('cust-address').value.trim();
 
       const selectedZoneInput = document.querySelector('input[name="deliveryZone"]:checked');
@@ -970,8 +1078,9 @@ Name: ${name}
 Phone: ${phone}
 Address: ${address}
 
-*bKash Payment*
-Sender: ${senderBkash}
+*${paymentMethod} Payment*
+Method: ${paymentMethod}
+Sender: ${senderNumber}
 TrxID: ${trxId}`;
 
       lastOrderMessage = message;
@@ -982,7 +1091,7 @@ TrxID: ${trxId}`;
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            orderId, name, phone, address, zone: zoneTag, senderBkash, trxId,
+            orderId, name, phone, address, zone: zoneTag, paymentMethod, senderNumber, trxId,
             items: itemLines, total: `৳${total}`
           })
         }).catch(() => {});
@@ -994,6 +1103,7 @@ TrxID: ${trxId}`;
       cart = [];
       updateCartUI();
       e.target.reset();
+      syncPaymentDisplay();
       toggleCartDrawer(false);
       document.getElementById('order-success-modal').classList.remove('hidden');
 
