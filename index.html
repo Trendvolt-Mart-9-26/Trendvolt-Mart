@@ -238,7 +238,7 @@
         </div>
         <div class="flex items-center gap-3">
           <button id="inline-clear-search" onclick="clearSearch()" class="hidden px-4 py-2 rounded-full bg-slate-100 hover:bg-[#0B3954] text-[#0B3954] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">✕ Clear Search</button>
-          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">39 Items</span>
+          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">40 Items</span>
         </div>
       </div>
 
@@ -329,6 +329,13 @@
     </div>
 
     <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <!-- Cart totals (fix: these elements were missing) -->
+    <div class="px-6 py-3 border-t border-slate-200 bg-white text-xs space-y-1.5">
+      <div class="flex justify-between"><span>Subtotal</span><span id="cart-items-subtotal">৳ 0</span></div>
+      <div class="flex justify-between"><span id="cart-delivery-label">Delivery Charge</span><span id="cart-delivery-fee">৳ 0</span></div>
+      <div class="flex justify-between font-bold text-sm text-[#0B3954]"><span>Total</span><span id="cart-subtotal">৳ 0</span></div>
+    </div>
 
     <form onsubmit="submitCustomerOrder(event)" class="p-5 border-t border-slate-200 bg-[#F8FAFC] space-y-3 overflow-y-auto max-h-[62vh]">
       <div class="space-y-1.5">
@@ -482,6 +489,19 @@
     };
 
     const products = [
+      {
+        id: 40,
+        title: "Cotton Full Sleeve T-Shirt and Trouser Set",
+        category: "Men",
+        type: "Tracksuit Set",
+        price: 820,
+        oldPrice: 820,
+        posted: "Just now",
+        sizes: ["M", "L", "XL"],
+        fabric: "T-Shirt: 100% Cotton 200+ GSM | Trouser: China Sweet 280 GSM",
+        img: "https://shopbasebd.com/public/uploads/shop/products/1793534022_L_3.jpeg",
+        desc: "কটন ২০০+ জিএসএম এর ফুল হাতা টি-শার্ট অ্যান্ড ট্রাউজার সেট। হালকা শীতে ঘরে এবং বাইরে পরার জন্য পারফেক্ট চয়েস। টি-শার্ট ফেব্রিক্স: ১০০% কটন ২০০+ জিএসএম। ট্রাউজার ফেব্রিক্স: চায়না সুইট ২৮০ জিএসএম। ডিজাইন: হাই নেক কলার ও বডিতে জিপার, প্রিমিয়াম কোয়ালিটির ডিটিএফ প্রিন্ট করা। এভাইলেবল সাইজ: M, L, XL। টি-শার্ট সাইজ: M (Chest 38\", Length 28\"), L (Chest 40\", Length 29\"), XL (Chest 42\", Length 30\"). ট্রাউজার সাইজ: M (Waist 28/30\", Length 39\"), L (Waist 30/32\", Length 40\"), XL (Waist 34/36\", Length 41\")."
+      },
       {
         id: 39,
         title: "Jeep Spirit Graphic Winter Hoodie",
