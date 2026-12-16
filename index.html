@@ -197,33 +197,82 @@
     <!-- Hero Carousel -->
     <section id="home-hero" class="bg-[#F8FAFC] border-b border-slate-200/70">
       <div class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12">
-        <div class="relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+        <div id="hero-slider" class="relative overflow-hidden rounded-2xl bg-white border border-slate-200/80 shadow-xs">
           <div id="hero-slider-track" class="flex transition-transform duration-700 ease-out">
-            <div class="w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div class="hero-slide w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
               <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">
-                  New Company Launch • 2026
-                </span>
-                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">
-                  Welcome to Trendvault Mart.
-                </h1>
-                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">
-                  A fresh destination for refined silhouettes, contemporary streetwear, and timeless everyday essentials.
-                </p>
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">New Company Launch • 2026</span>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">Welcome to Trendvault Mart.</h1>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">Free delivery in Dhaka. Anywhere else in Bangladesh, delivery is only ৳50. Pay easily with bKash or Nagad.</p>
                 <div class="pt-2 flex flex-wrap items-center gap-3">
-                  <a href="#catalog-grid-section" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">
-                    Shop Now
-                  </a>
-                  <button onclick="selectCategory('Modern Collection')" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">
-                    Modern Collection
-                  </button>
+                  <button onclick="document.getElementById('catalog-grid-section').scrollIntoView({behavior:'smooth'})" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">Shop Now</button>
+                  <button onclick="selectCategory('Modern Collection')" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">Modern Collection</button>
                 </div>
               </div>
               <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[400px] bg-slate-100">
-                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80" alt="Launch" class="w-full h-full object-cover" />
+                <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80" alt="Trendvault Mart launch" class="w-full h-full object-cover object-center" onerror="this.src='https://placehold.co/1200x800/0B3954/FFFFFF?text=Trendvault+Mart'" />
+              </div>
+            </div>
+            <div class="hero-slide w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">Winter Collection 2026 • Up to 40% OFF</span>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">Winter is here. Stay warm, look sharp.</h1>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">Heavyweight hoodies, padding jackets and cozy sweatshirts at launch prices. Exclusive winter fashion, limited stock.</p>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button onclick="selectCategory('Winter & Jackets')" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">Shop Winter</button>
+                  <button onclick="openProductDetail(39)" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">View Hoodie</button>
+                </div>
+              </div>
+              <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[400px] bg-slate-100">
+                <img src="https://shopbasebd.com/public/uploads/shop/products/1794942066_L_5.jpeg" alt="Winter hoodie" class="w-full h-full object-contain object-center" onerror="this.src='https://placehold.co/1200x800/0B3954/FFFFFF?text=Trendvault+Mart'" />
+              </div>
+            </div>
+            <div class="hero-slide w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">Exclusive • 32% OFF</span>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">Exclusive Padding Jacket for Men.</h1>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">European style winter padding jacket with taffeta lining. Now ৳1,250 instead of ৳1,850. Free delivery in Dhaka.</p>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button onclick="openProductDetail(37)" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">Buy Now</button>
+                  <button onclick="selectCategory('Winter & Jackets')" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">More Jackets</button>
+                </div>
+              </div>
+              <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[400px] bg-slate-100">
+                <img src="https://shopbasebd.com/public/uploads/shop/products/1763020609_L_1.jpeg" alt="Padding jacket for men" class="w-full h-full object-contain object-center" onerror="this.src='https://placehold.co/1200x800/0B3954/FFFFFF?text=Trendvault+Mart'" />
+              </div>
+            </div>
+            <div class="hero-slide w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">New Arrival • Tracksuit Set</span>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">Cotton T-Shirt and Trouser Set.</h1>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">Full sleeve high-neck zipper set, perfect for light winter at home and outside. Only ৳820.</p>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button onclick="openProductDetail(40)" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">Buy Now</button>
+                  <button onclick="selectCategory('Men')" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">See Men</button>
+                </div>
+              </div>
+              <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[400px] bg-slate-100">
+                <img src="https://shopbasebd.com/public/uploads/shop/products/1793534022_L_3.jpeg" alt="Cotton full sleeve t-shirt and trouser set" class="w-full h-full object-contain object-center" onerror="this.src='https://placehold.co/1200x800/0B3954/FFFFFF?text=Trendvault+Mart'" />
+              </div>
+            </div>
+            <div class="hero-slide w-full shrink-0 grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-4">
+                <span class="inline-block px-3 py-1 rounded-full bg-[#1B998B]/10 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1B998B]">Ladies Winter • 38% OFF</span>
+                <h1 class="font-editorial text-3xl sm:text-5xl font-semibold text-[#0B3954] leading-[1.1]">Stylish Ladies Sweatshirt.</h1>
+                <p class="text-xs sm:text-sm text-slate-600 max-w-md leading-relaxed">Soft Phillies cotton, 290+ GSM, trendy graphic print. Now ৳650 instead of ৳1,050.</p>
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                  <button onclick="openProductDetail(38)" class="px-6 py-3 bg-[#0B3954] hover:bg-[#1B998B] text-white text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">Buy Now</button>
+                  <button onclick="selectCategory('Women')" class="px-6 py-3 border border-slate-300 hover:border-[#0B3954] text-[#0B3954] text-xs font-semibold uppercase tracking-[0.18em] rounded transition-colors">See Women</button>
+                </div>
+              </div>
+              <div class="lg:col-span-6 h-64 sm:h-80 lg:h-[400px] bg-slate-100">
+                <img src="https://shopbasebd.com/public/uploads/shop/products/1794940921_L_2.jpeg" alt="Stylish ladies sweatshirt" class="w-full h-full object-contain object-center" onerror="this.src='https://placehold.co/1200x800/0B3954/FFFFFF?text=Trendvault+Mart'" />
               </div>
             </div>
           </div>
+          <button type="button" onclick="heroPrev()" aria-label="Previous slide" class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-full bg-white/90 border border-slate-200 text-[#0B3954] hover:bg-[#0B3954] hover:text-white transition-colors">‹</button>
+          <button type="button" onclick="heroNext()" aria-label="Next slide" class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 items-center justify-center rounded-full bg-white/90 border border-slate-200 text-[#0B3954] hover:bg-[#0B3954] hover:text-white transition-colors">›</button>
+          <div id="hero-dots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2"></div>
         </div>
       </div>
     </section>
@@ -579,6 +628,60 @@
       { id: 36, title: "Acid-Wash Graphic Street Hoodie", category: "Modern Collection", type: "Hoodie", price: 1350, oldPrice: 2100, posted: "Posted 3 days ago", sizes: ["S", "M", "L", "XL"], fabric: "450 GSM Vintage-Washed Terry", img: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80", desc: "Limited-edition enzyme-washed boxy hoodie with puff-print back typography and kangaroo pocket." }
     ];
 
+    // ===== Hero slider (auto-slides every 3 seconds) =====
+    let heroIndex = 0;
+    let heroTimer = null;
+    let heroTouchX = null;
+
+    function heroSlideCount() {
+      return document.querySelectorAll('#hero-slider-track .hero-slide').length;
+    }
+
+    function renderHeroDots() {
+      const dots = document.getElementById('hero-dots');
+      if (!dots) return;
+      dots.innerHTML = Array.from({ length: heroSlideCount() }, (_, i) =>
+        `<button type="button" aria-label="Go to slide ${i + 1}" onclick="heroGo(${i})" class="h-2 rounded-full transition-all ${i === heroIndex ? 'w-6 bg-[#0B3954]' : 'w-2 bg-slate-300 hover:bg-[#1B998B]'}"></button>`
+      ).join('');
+    }
+
+    function heroGo(i) {
+      const n = heroSlideCount();
+      if (!n) return;
+      heroIndex = (i + n) % n;
+      document.getElementById('hero-slider-track').style.transform = `translateX(-${heroIndex * 100}%)`;
+      renderHeroDots();
+      startHeroAuto();
+    }
+    function heroNext() { heroGo(heroIndex + 1); }
+    function heroPrev() { heroGo(heroIndex - 1); }
+
+    function startHeroAuto() {
+      clearInterval(heroTimer);
+      heroTimer = setInterval(() => {
+        const n = heroSlideCount();
+        heroIndex = (heroIndex + 1) % n;
+        document.getElementById('hero-slider-track').style.transform = `translateX(-${heroIndex * 100}%)`;
+        renderHeroDots();
+      }, 3000);
+    }
+
+    function initHeroSlider() {
+      const box = document.getElementById('hero-slider');
+      if (!box) return;
+      renderHeroDots();
+      startHeroAuto();
+      box.addEventListener('mouseenter', () => clearInterval(heroTimer));
+      box.addEventListener('mouseleave', startHeroAuto);
+      box.addEventListener('touchstart', e => { heroTouchX = e.touches[0].clientX; }, { passive: true });
+      box.addEventListener('touchend', e => {
+        if (heroTouchX === null) return;
+        const dx = e.changedTouches[0].clientX - heroTouchX;
+        heroTouchX = null;
+        if (Math.abs(dx) > 40) { dx < 0 ? heroNext() : heroPrev(); }
+      }, { passive: true });
+    }
+
     let cart = [];
     let activeCategory = 'All';
     let searchQuery = '';
@@ -591,6 +694,7 @@
       renderQuickFilterPills();
       renderProducts();
       updateCartUI();
+      initHeroSlider();
     });
 
     function getSelectedPaymentMethod() {
