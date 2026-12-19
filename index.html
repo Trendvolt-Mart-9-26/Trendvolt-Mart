@@ -17,6 +17,7 @@
   {"@context":"https://schema.org","@type":"Store","name":"Trendvault Mart","description":"Minimalist fashion & lifestyle online shop in Bangladesh.","areaServed":"BD","currenciesAccepted":"BDT","paymentAccepted":"bKash, Nagad"}
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -287,7 +288,7 @@
         </div>
         <div class="flex items-center gap-3">
           <button id="inline-clear-search" onclick="clearSearch()" class="hidden px-4 py-2 rounded-full bg-slate-100 hover:bg-[#0B3954] text-[#0B3954] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors">✕ Clear Search</button>
-          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">40 Items</span>
+          <span id="item-counter" class="text-xs font-semibold uppercase tracking-widest text-slate-400">0 Items</span>
         </div>
       </div>
 
@@ -379,7 +380,7 @@
 
     <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
 
-    <!-- Cart totals (fix: these elements were missing) -->
+    <!-- Cart totals -->
     <div class="px-6 py-3 border-t border-slate-200 bg-white text-xs space-y-1.5">
       <div class="flex justify-between"><span>Subtotal</span><span id="cart-items-subtotal">৳ 0</span></div>
       <div class="flex justify-between"><span id="cart-delivery-label">Delivery Charge</span><span id="cart-delivery-fee">৳ 0</span></div>
@@ -537,96 +538,49 @@
       outsideDeliveryFee: 50
     };
 
-    const products = [
-      {
-        id: 40,
-        title: "Cotton Full Sleeve T-Shirt and Trouser Set",
-        category: "Men",
-        type: "Tracksuit Set",
-        price: 820,
-        oldPrice: 820,
-        posted: "Just now",
-        sizes: ["M", "L", "XL"],
-        fabric: "T-Shirt: 100% Cotton 200+ GSM | Trouser: China Sweet 280 GSM",
-        img: "https://shopbasebd.com/public/uploads/shop/products/1793534022_L_3.jpeg",
-        desc: "কটন ২০০+ জিএসএম এর ফুল হাতা টি-শার্ট অ্যান্ড ট্রাউজার সেট। হালকা শীতে ঘরে এবং বাইরে পরার জন্য পারফেক্ট চয়েস। টি-শার্ট ফেব্রিক্স: ১০০% কটন ২০০+ জিএসএম। ট্রাউজার ফেব্রিক্স: চায়না সুইট ২৮০ জিএসএম। ডিজাইন: হাই নেক কলার ও বডিতে জিপার, প্রিমিয়াম কোয়ালিটির ডিটিএফ প্রিন্ট করা। এভাইলেবল সাইজ: M, L, XL। টি-শার্ট সাইজ: M (Chest 38\", Length 28\"), L (Chest 40\", Length 29\"), XL (Chest 42\", Length 30\"). ট্রাউজার সাইজ: M (Waist 28/30\", Length 39\"), L (Waist 30/32\", Length 40\"), XL (Waist 34/36\", Length 41\")."
-      },
-      {
-        id: 39,
-        title: "Jeep Spirit Graphic Winter Hoodie",
-        category: "Winter & Jackets",
-        type: "Hoodie",
-        price: 749,
-        oldPrice: 1250,
-        posted: "Just now",
-        sizes: ["M", "L", "XL", "XXL"],
-        fabric: "Premium Fleece Cotton (300 GSM Heavyweight)",
-        img: "https://shopbasebd.com/public/uploads/shop/products/1794942066_L_5.jpeg",
-        desc: "300 GSM heavyweight premium fleece cotton winter hoodie with Jeep Spirit DTF graphic print. Regular fit, hooded neck, full sleeve, soft, warm & breathable. Sizes: M (Chest 39\", Length 27\"), L (Chest 41\", Length 28\"), XL (Chest 43\", Length 29\"), XXL (Chest 45\", Length 30\")."
-      },
-      {
-        id: 38,
-        title: "Stylish Ladies Sweatshirt",
-        category: "Women",
-        type: "Sweatshirt",
-        price: 650,
-        oldPrice: 1050,
-        posted: "Just now",
-        sizes: ["M", "L", "XL", "XXL"],
-        fabric: "Phillies Cotton (290+ GSM)",
-        img: "https://shopbasebd.com/public/uploads/shop/products/1794940921_L_2.jpeg",
-        desc: "Premium Cotton fabric stylish graphic printed Ladies Sweatshirt for casual trendy look. M (Length 27\", Chest 38\"), L (Length 28\", Chest 40\"), XL (Length 29\", Chest 42\"), XXL (Length 30\", Chest 44\")."
-      },
-      {
-        id: 37,
-        title: "Exclusive Padding Jacket for Men",
-        category: "Winter & Jackets",
-        type: "Jacket",
-        price: 1250,
-        oldPrice: 1850,
-        posted: "Just now",
-        sizes: ["M", "L", "XL"],
-        fabric: "6 Ounce Padding, Micro fabrics & Inside Taffeta",
-        img: "https://shopbasebd.com/public/uploads/shop/products/1763020609_L_1.jpeg",
-        desc: "Exclusive European style Padding Jacket for Winter. M (Length 27\", chest 40\"), L (Length 28\", chest 42\"), XL (Length 29\", chest 44\")."
-      },
-      { id: 1, title: "Oversized Heavyweight Hoodie", category: "Winter & Jackets", type: "Hoodie", price: 1150, oldPrice: 1850, posted: "Posted 2 hours ago", sizes: ["S", "M", "L", "XL"], fabric: "420 GSM Organic Cotton Fleece", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", desc: "Structured drop-shoulder pullover hoodie crafted from brushed heavyweight fleece for clean winter layering." },
-      { id: 2, title: "Pro Breathable Athletic Jersey", category: "Men", type: "Jersey", price: 690, oldPrice: 1100, posted: "Posted 5 hours ago", sizes: ["S", "M", "L", "XL"], fabric: "Micro-Mesh Dry-Fit Polyester", img: "https://images.unsplash.com/photo-1580087256394-dc596e1c8f4f?auto=format&fit=crop&w=800&q=80", desc: "Lightweight moisture-wicking sports jersey featuring contrast ribbed collar and ergonomic athletic fit." },
-      { id: 3, title: "Ribbed Merino Crewneck Sweater", category: "Winter & Jackets", type: "Sweater", price: 1290, oldPrice: 2100, posted: "Posted 1 day ago", sizes: ["S", "M", "L", "XL"], fabric: "Fine-Gauge Merino Cotton Blend", img: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80", desc: "Soft fine-knit sweater tailored with clean ribbed cuffs and hem for smart-casual winter dressing." },
-      { id: 4, title: "Royal Silk Embroidered Panjabi", category: "Ethnic Wear", type: "Panjabi", price: 1650, oldPrice: 2600, posted: "Posted 1 day ago", sizes: ["38", "40", "42", "44"], fabric: "Premium Jacquard Cotton Silk", img: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80", desc: "Intricate tonal placket embroidery on lustrous breathable silk-cotton fabric designed for festive occasions." },
-      { id: 5, title: "Luxury Lawn Embroidered Three Piece", category: "Ethnic Wear", type: "Three Piece", price: 1890, oldPrice: 2950, posted: "Posted 2 days ago", sizes: ["S", "M", "L", "XL"], fabric: "Swiss Cotton Lawn & Chiffon Dupatta", img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80", desc: "Three-piece ensemble featuring an embroidered kameez, tailored straight trousers, and printed chiffon dupatta." },
-      { id: 6, title: "Minimalist Linen Co-ord Two Piece", category: "Women", type: "Two Piece", price: 1450, oldPrice: 2250, posted: "Posted 2 days ago", sizes: ["S", "M", "L"], fabric: "100% Breathable European Linen", img: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80", desc: "Relaxed-fit button shirt paired with high-waisted wide-leg trousers in pure washed linen." },
-      { id: 7, title: "Matte Faux-Leather Biker Jacket", category: "Winter & Jackets", type: "Jacket", price: 2450, oldPrice: 3900, posted: "Posted 3 days ago", sizes: ["M", "L", "XL"], fabric: "Supple Matte Vegan Leather", img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80", desc: "Asymmetric zip biker jacket with brushed gunmetal hardware and quilted satin interior lining." },
-      { id: 8, title: "Quilted Down Puffer Jacket", category: "Winter & Jackets", type: "Jacket", price: 2190, oldPrice: 3400, posted: "Posted 3 days ago", sizes: ["S", "M", "L", "XL"], fabric: "Water-Resistant Nylon Shell", img: "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80", desc: "Insulated high-collar puffer jacket engineered for wind protection without heavy bulk." },
-      { id: 9, title: "Vintage Washed Denim Trucker Jacket", category: "Winter & Jackets", type: "Jacket", price: 1690, oldPrice: 2500, posted: "Posted 4 days ago", sizes: ["S", "M", "L", "XL"], fabric: "13oz Rigid Selvedge Denim", img: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80", desc: "Classic stone-washed denim jacket with shank buttons and reinforced double-needle stitching." },
-      { id: 10, title: "Checked Wool-Blend Overshirt Shacket", category: "Winter & Jackets", type: "Shacket", price: 1390, oldPrice: 2150, posted: "Posted 4 days ago", sizes: ["S", "M", "L", "XL"], fabric: "Brushed Wool-Flannel Weave", img: "https://images.unsplash.com/photo-1608063615781-e2ef8c73d114?auto=format&fit=crop&w=800&q=80", desc: "Versatile shirt-jacket hybrid with dual flap chest pockets and horn-effect buttons." },
-      { id: 11, title: "Architectural Drape Trench Coat", category: "Modern Collection", type: "Modern Collection", price: 2790, oldPrice: 4300, posted: "Posted 5 days ago", sizes: ["S", "M", "L"], fabric: "Water-Repellent Cotton Gabardine", img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80", desc: "Runway-inspired minimalist double-breasted trench with clean storm flaps and belted waist." },
-      { id: 12, title: "Structured Double-Breasted Blazer", category: "Modern Collection", type: "Modern Collection", price: 2290, oldPrice: 3500, posted: "Posted 5 days ago", sizes: ["S", "M", "L"], fabric: "Tailored Viscose Twill", img: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=800&q=80", desc: "Sharp peak-lapel blazer cut in a modern relaxed silhouette for day-to-evening versatility." },
-      { id: 13, title: "Monochrome Minimalist Leather Sneakers", category: "Accessories & Footwear", type: "Shoes", price: 1850, oldPrice: 2800, posted: "Posted 6 days ago", sizes: ["40", "41", "42", "43", "44"], fabric: "Full-Grain Calfskin & Rubber Cup Sole", img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80", desc: "Low-top court sneakers with cushioned memory-foam footbed and tonal waxed laces." },
-      { id: 14, title: "Suede Chelsea Ankle Boots", category: "Accessories & Footwear", type: "Shoes", price: 2350, oldPrice: 3600, posted: "Posted 6 days ago", sizes: ["40", "41", "42", "43"], fabric: "Italian Split Suede & Crepe Sole", img: "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=800&q=80", desc: "Sleek pull-on Chelsea boots with elasticated side gussets and durable welt construction." },
-      { id: 15, title: "Minimalist Steel Chronograph Watch", category: "Accessories & Footwear", type: "Watch", price: 2150, oldPrice: 3450, posted: "Posted 1 week ago", sizes: ["One Size"], fabric: "316L Brushed Stainless Steel", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80", desc: "Sapphire-coated mineral crystal timepiece with Japanese quartz movement and 5ATM water resistance." },
-      { id: 16, title: "Matte Onyx & Steel Link Bracelet", category: "Accessories & Footwear", type: "Bracelet", price: 490, oldPrice: 850, posted: "Posted 1 week ago", sizes: ["Standard (19cm)"], fabric: "Natural Onyx & 316L Steel", img: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80", desc: "Hand-strung matte black onyx beads accented with a brushed stainless steel clasp." },
-      { id: 17, title: "Relaxed Tapered Chino Pants", category: "Men", type: "Pants", price: 1090, oldPrice: 1650, posted: "Posted 1 week ago", sizes: ["30", "32", "34", "36"], fabric: "Stretch Cotton Twill", img: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80", desc: "Everyday tailored chinos with clean front pleats and comfortable 2% elastane stretch." },
-      { id: 18, title: "High-Waist Pleated Wide-Leg Pants", category: "Women", type: "Pants", price: 1190, oldPrice: 1850, posted: "Posted 1 week ago", sizes: ["28", "30", "32", "34"], fabric: "Fluid Crepe Suiting", img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=800&q=80", desc: "Elongating full-length tailored trousers with crisp front pressed creases." },
-      { id: 19, title: "Slim-Fit Executive Two-Piece Suit", category: "Men", type: "Suits", price: 4250, oldPrice: 6500, posted: "Posted 1 week ago", sizes: ["38", "40", "42", "44"], fabric: "Super 120s Wool-Blend Worsted", img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80", desc: "Half-canvassed notch-lapel blazer and matching flat-front trousers tailored for sharp formal presence." },
-      { id: 20, title: "Structured Minimalist Crossbody Tote Bag", category: "Accessories & Footwear", type: "Bags", price: 1490, oldPrice: 2300, posted: "Posted 2 weeks ago", sizes: ["One Size"], fabric: "Pebbled Microfiber Leather", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80", desc: "Architectural everyday tote with detachable crossbody strap and magnetic top closure." },
-      { id: 21, title: "Heavy Cotton Boxy T-Shirt", category: "Men", type: "T-shirt", price: 490, oldPrice: 800, posted: "Posted 2 weeks ago", sizes: ["S", "M", "L", "XL"], fabric: "240 GSM Combed Jersey Cotton", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", desc: "Dense, opaque crew-neck t-shirt with high-ribbed collar that retains its shape wash after wash." },
-      { id: 22, title: "Crisp Oxford Button-Down Shirt", category: "Men", type: "Shirt", price: 950, oldPrice: 1450, posted: "Posted 2 weeks ago", sizes: ["S", "M", "L", "XL"], fabric: "100% Yarn-Dyed Oxford Cotton", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80", desc: "Tailored casual-to-formal Oxford shirt with mother-of-pearl buttons and locker loop." },
-      { id: 23, title: "Structured Twill Baseball Cap", category: "Accessories & Footwear", type: "Caps", price: 450, oldPrice: 750, posted: "Posted 2 weeks ago", sizes: ["Adjustable"], fabric: "Brushed Heavy Cotton Twill", img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80", desc: "Six-panel curved-brim cap with antique brass strap adjuster and tonal stitching." },
-      { id: 24, title: "Pointed-Toe Block Heel Pumps", category: "Women", type: "Ladies Shoes", price: 1590, oldPrice: 2450, posted: "Posted 2 weeks ago", sizes: ["36", "37", "38", "39", "40"], fabric: "Soft Nappa Finish & Padded Insole", img: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80", desc: "Elegant 2.5-inch architectural block heels engineered for all-day comfort and poise." },
-      { id: 25, title: "Minimalist Slingback Flat Sandals", category: "Women", type: "Ladies Shoes", price: 1190, oldPrice: 1800, posted: "Posted 3 weeks ago", sizes: ["36", "37", "38", "39", "40"], fabric: "Smooth Vegan Leather", img: "https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=800&q=80", desc: "Refined square-toe slingback flats with delicate gold buckle fastening." },
-      { id: 26, title: "Cargo Utility Parachute Pants", category: "Modern Collection", type: "Modern Collection", price: 1350, oldPrice: 2100, posted: "Posted 3 weeks ago", sizes: ["28", "30", "32", "34"], fabric: "Crisp Cotton-Nylon Ripstop", img: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80", desc: "Contemporary wide-leg utility trousers with adjustable toggle cuffs and bellows pockets." },
-      { id: 27, title: "Trendvault Pro AMOLED Smartwatch", category: "Modern Collection", type: "Smartwatch", price: 2490, oldPrice: 3800, posted: "Posted 1 hour ago", sizes: ["One Size"], fabric: "Aerospace Aluminum & Silicone Strap", img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80", desc: "Always-on curved AMOLED display with Bluetooth calling, heart-rate monitor, and 10-day battery life." },
-      { id: 28, title: "Studio ANC Wireless Earbuds", category: "Accessories & Footwear", type: "Earbuds", price: 1690, oldPrice: 2650, posted: "Posted 3 hours ago", sizes: ["One Size"], fabric: "Matte Polycarbonate & Acoustic Mesh", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80", desc: "Active noise-cancelling wireless earbuds delivering deep studio bass and 32-hour charging case playback." },
-      { id: 29, title: "Polarized Titanium Aviator Sunglasses", category: "Accessories & Footwear", type: "Sunglasses", price: 890, oldPrice: 1450, posted: "Posted 4 hours ago", sizes: ["One Size"], fabric: "Ultralight Titanium & UV400 Polarized Lens", img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", desc: "Glare-blocking polarized lenses framed in featherweight brushed titanium for crisp outdoor vision." },
-      { id: 30, title: "RFID-Blocking Full-Grain Leather Wallet", category: "Accessories & Footwear", type: "Wallet", price: 790, oldPrice: 1250, posted: "Posted 6 hours ago", sizes: ["One Size"], fabric: "100% Vegetable-Tanned Cowhide", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80", desc: "Slim bifold leather wallet with built-in RFID card shield, 8 card slots, and dual currency compartments." },
-      { id: 31, title: "Tailored Mandarin Nehru Waistcoat", category: "Ethnic Wear", type: "Waistcoat", price: 1390, oldPrice: 2150, posted: "Posted 1 day ago", sizes: ["38", "40", "42", "44"], fabric: "Textured Raw Silk & Satin Lining", img: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80", desc: "Sleek banded-collar waistcoat crafted to layer effortlessly over solid silk or cotton Panjabis." },
-      { id: 32, title: "Knit Johnny-Collar Resort Polo", category: "Men", type: "Polo", price: 990, oldPrice: 1550, posted: "Posted 1 day ago", sizes: ["S", "M", "L", "XL"], fabric: "Breathable Open-Weave Cotton Knit", img: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=800&q=80", desc: "Buttonless open-collar textured knit polo offering refined European summer tailoring." },
-      { id: 33, title: "Bias-Cut Satin Slip Midi Dress", category: "Women", type: "Dress", price: 1750, oldPrice: 2700, posted: "Posted 2 days ago", sizes: ["S", "M", "L"], fabric: "Heavyweight Matte Silk-Touch Satin", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80", desc: "Fluid bias-cut silhouette with cowl neckline and adjustable spaghetti straps for evening elegance." },
-      { id: 34, title: "Waterproof Urban Tech Sling Bag", category: "Modern Collection", type: "Bags", price: 1190, oldPrice: 1850, posted: "Posted 2 days ago", sizes: ["One Size"], fabric: "Ballistic Cordura Nylon & YKK Zippers", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80", desc: "Compact anti-theft chest and crossbody sling with quick-release magnetic buckle and padded tablet sleeve." },
-      { id: 35, title: "Handcrafted Penny Leather Loafers", category: "Accessories & Footwear", type: "Shoes", price: 2250, oldPrice: 3400, posted: "Posted 3 days ago", sizes: ["40", "41", "42", "43", "44"], fabric: "Burnished Calfskin & Leather Outsole", img: "https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80", desc: "Timeless hand-stitched moccasin-toe penny loafers designed for effortless smart-casual sophistication." },
-      { id: 36, title: "Acid-Wash Graphic Street Hoodie", category: "Modern Collection", type: "Hoodie", price: 1350, oldPrice: 2100, posted: "Posted 3 days ago", sizes: ["S", "M", "L", "XL"], fabric: "450 GSM Vintage-Washed Terry", img: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=800&q=80", desc: "Limited-edition enzyme-washed boxy hoodie with puff-print back typography and kangaroo pocket." }
-    ];
+    let products = [];
+
+    const SUPABASE_URL = "https://bxdapwohhqdaftwtvgfs.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_y9khSuS6uQ4FlJL3hRHTiw_MdglW33N";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    function mapSupabaseProduct(row) {
+      return {
+        id: row.id,
+        title: row.title || "",
+        category: row.category || "All",
+        type: row.type || row.category || "General",
+        price: Number(row.price) || 0,
+        oldPrice: row.old_price ? Number(row.old_price) : 0,
+        posted: row.created_at ? "Just now" : "New",
+        sizes: Array.isArray(row.sizes)
+          ? row.sizes
+          : String(row.sizes || "M, L, XL")
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean),
+        fabric: row.fabric || "Premium Export Quality",
+        img: row.image_url || "https://placehold.co/800x1000/0B3954/FFFFFF?text=Trendvault+Mart",
+        desc: row.description || ""
+      };
+    }
+
+    async function loadProductsFromSupabase() {
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("*")
+        .eq("active", true)
+        .order("id", { ascending: false });
+
+      if (error) {
+        console.error("Failed to load products from Supabase:", error);
+        return;
+      }
+
+      products = (data || []).map(mapSupabaseProduct);
+      renderQuickFilterPills();
+      renderProducts();
+    }
 
     // ===== Hero slider (auto-slides every 3 seconds) =====
     let heroIndex = 0;
@@ -695,6 +649,7 @@
       renderProducts();
       updateCartUI();
       initHeroSlider();
+      loadProductsFromSupabase();
     });
 
     function getSelectedPaymentMethod() {
